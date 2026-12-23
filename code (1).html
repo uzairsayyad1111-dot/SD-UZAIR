@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>UZAIRTRACKER — Learn • Track • Revise • Achieve</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+:root{--bg:#0b1020;--side:#11182b;--card:#182238;--card2:#202d47;--text:#f8fafc;--muted:#aab5cd;--line:#2a3854;--accent:#7667f5;--accent2:#38bdf8;--good:#22c55e;--warn:#f59e0b;--danger:#fb7185;--shadow:0 16px 40px #0003}
+[data-theme=light]{--bg:#f5f7fc;--side:#fff;--card:#fff;--card2:#eef1fa;--text:#192238;--muted:#64748b;--line:#e1e6f0;--accent:#6355e8;--accent2:#0891b2;--good:#16a34a;--warn:#d97706;--danger:#e11d48;--shadow:0 12px 30px #26324a12}
+[data-theme=pearl]{--bg:#f4f1eb;--side:#fffdf8;--card:#fffdf8;--card2:#eee8dc;--text:#302b25;--muted:#817568;--line:#e5dccd;--accent:#a66a3f;--accent2:#c49a55;--good:#43845b;--warn:#bd7a2d;--danger:#c65353;--shadow:0 12px 30px #57432a12}
+[data-theme=mint]{--bg:#edf6f2;--side:#fafffc;--card:#fff;--card2:#e1eee8;--text:#1d352d;--muted:#668075;--line:#d3e4dc;--accent:#23866b;--accent2:#54a9a0;--good:#23864e;--warn:#b7791f;--danger:#c94b5b;--shadow:0 12px 30px #234b3b12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.app{min-height:100vh;display:grid;grid-template-columns:255px 1fr}.sidebar{background:var(--side);border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}.brand{font:800 24px Outfit;letter-spacing:.5px}.tag{font-size:10px;letter-spacing:1.6px;color:var(--muted);margin:6px 0 28px}.profile{padding:14px;border:1px solid var(--line);border-radius:16px;margin-bottom:22px;background:var(--card)}.profile strong{display:block;font:600 14px Outfit}.profile small{color:var(--muted)}.nav-label{font-size:10px;color:var(--muted);letter-spacing:1.5px;margin:20px 10px 8px}.nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:var(--muted);padding:12px;border-radius:11px;text-align:left;margin:3px 0}.nav button.active,.nav button:hover{background:var(--card2);color:var(--text)}.nav button.active{box-shadow:inset 3px 0 var(--accent)}.main{min-width:0;padding:26px clamp(16px,3vw,42px) 60px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}.eyebrow{color:var(--muted);font-size:12px}.topbar h1{font:700 clamp(23px,3vw,32px) Outfit;margin:5px 0}.top-actions{display:flex;gap:9px;align-items:center}.btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:10px 14px;border-radius:10px;font-weight:600;transition:border-color .15s,background .15s,transform .12s}.btn:hover{border-color:var(--accent)}.btn:active{transform:scale(.98)}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.danger{color:var(--danger)}.btn.small{padding:7px 10px;font-size:12px}.menu-toggle{display:none}.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0}.stat-label{color:var(--muted);font-size:12px}.stat-value{font:700 28px Outfit;margin:8px 0 3px}.stat-note{color:var(--muted);font-size:11px}.two{grid-template-columns:1.2fr 1fr}.three{grid-template-columns:repeat(3,1fr)}h2{font:650 20px Outfit;margin:0 0 14px}h3{font:600 15px Outfit;margin:0 0 12px}.section{display:none}.section.active{display:block}.muted{color:var(--muted)}.progress{height:8px;background:var(--card2);border-radius:99px;overflow:hidden}.progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .2s ease}.subject-row{margin:15px 0}.subject-row header{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:13px}.activity{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:15px 0}.activity label{display:flex;gap:7px;align-items:center;background:var(--card2);padding:9px;border-radius:9px;font-size:12px}.activity input{accent-color:var(--accent);width:16px;height:16px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-size:12px;color:var(--muted)}input,select,textarea{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:10px 11px;border-radius:9px;min-width:0}input[type=checkbox]{accent-color:var(--accent)}textarea{min-height:75px;resize:vertical}.toolbar input,.toolbar select{flex:1;min-width:150px}.chapter-list{display:grid;gap:10px}.chapter{border:1px solid var(--line);border-radius:13px;background:var(--card);overflow:hidden;transition:border-color .15s}.chapter:hover{border-color:var(--accent)}.chapter-head{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer}.chapter-num{width:32px;height:32px;display:grid;place-items:center;background:var(--card2);border-radius:9px;color:var(--muted);font-weight:700;flex-shrink:0}.chapter-title{flex:1;min-width:0}.chapter-title strong{display:block;font-size:13px}.chapter-title small{color:var(--muted)}.status{font-size:11px;padding:5px 8px;border-radius:99px;background:var(--card2);white-space:nowrap}.status.done{color:var(--good)}.status.progressing{color:var(--warn)}.chapter-body{padding:0 16px 16px;border-top:1px solid var(--line);display:none}.chapter.open .chapter-body{display:block}.chapter-body .activity{grid-template-columns:repeat(4,1fr)}.chapter-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.inline-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.task{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task.done .task-name{text-decoration:line-through;color:var(--muted)}.task-name{flex:1}.pill{font-size:10px;color:var(--muted);background:var(--card2);padding:5px 8px;border-radius:20px;white-space:nowrap}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:13px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form-grid .full{grid-column:1/-1}.timer{font:700 clamp(54px,10vw,86px) Outfit;text-align:center;letter-spacing:2px;margin:22px 0}.timer-ring{width:min(310px,70vw);aspect-ratio:1;border-radius:50%;border:9px solid var(--card2);display:grid;place-items:center;margin:10px auto 20px;position:relative}.timer-ring:before{content:"";position:absolute;inset:-9px;border-radius:50%;border:9px solid var(--accent);clip-path:inset(0 0 0 0);opacity:.9}.timer-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:12px}.table th{color:var(--muted);font-weight:600}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{min-height:78px;background:var(--card2);border-radius:9px;padding:8px;font-size:12px}.day.muted-day{opacity:.35}.day.today{outline:2px solid var(--accent)}.day .dot{width:7px;height:7px;background:var(--good);border-radius:50%;margin-top:8px}.toast{position:fixed;bottom:22px;right:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);padding:13px 17px;border-radius:12px;z-index:60;display:none}.toast.show{display:block}.footer-note{font-size:11px;color:var(--muted);margin-top:18px}.bar-chart{display:flex;align-items:end;gap:9px;height:150px;padding-top:15px}.bar{flex:1;background:linear-gradient(var(--accent2),var(--accent));border-radius:7px 7px 2px 2px;min-height:2px;position:relative}.bar small{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:10px}.mobile-overlay{display:none}.chapter-detail-overlay{display:none;position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:24px clamp(16px,4vw,56px) 60px}.chapter-detail-overlay.show{display:block}.chapter-detail-inner{max-width:1100px;margin:0 auto}.detail-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}.detail-heading{margin-bottom:20px}.detail-heading h1{font:750 clamp(27px,4vw,42px) Outfit;margin:8px 0 18px}.detail-card{margin:14px 0}.detail-activities{grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0}.checklist-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.checklist-add-bar{display:flex;gap:10px;margin:14px 0}.checklist-add-bar input{flex:1;min-width:180px}.custom-checklist{display:grid;gap:8px;margin-top:12px}.custom-checklist-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--card2);transition:transform .14s ease,border-color .14s ease}.custom-checklist-item:hover{border-color:var(--accent)}.custom-checklist-item.done .custom-checklist-label{text-decoration:line-through;color:var(--muted)}.custom-checklist-item input[type=checkbox]{width:17px;height:17px;flex-shrink:0}.custom-checklist-label{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:500}.checklist-actions{display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}@media(max-width:600px){.detail-activities{grid-template-columns:1fr}.detail-top{margin-bottom:18px}.chapter-detail-overlay{padding:16px 12px 40px}.checklist-add-bar{flex-direction:column}.custom-checklist-item{flex-wrap:wrap}.checklist-actions{width:100%;justify-content:flex-end}}
+.session-section h3{margin:0}.session-list{margin-top:10px}.files-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.files-heading h2{margin-bottom:5px}.file-pick{cursor:pointer;display:inline-flex;align-items:center}.chapter-files-list{margin-top:14px}.file-item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.file-item:last-child{border:0}.file-icon{font-size:22px}.file-name{flex:1;min-width:0;overflow-wrap:anywhere}.file-name b,.file-name small{display:block}.file-name small{color:var(--muted);font-size:11px;margin-top:3px}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:760px){.app{display:block}.sidebar{position:fixed;z-index:20;left:-280px;width:255px;transition:left .2s}.sidebar.open{left:0}.mobile-overlay.show{display:block;position:fixed;inset:0;background:#0008;z-index:19}.menu-toggle{display:inline-block}.main{padding:18px 14px 45px}.topbar{align-items:flex-start}.top-actions{flex-wrap:wrap;justify-content:flex-end}.top-actions .date-text{display:none}.activity,.chapter-body .activity{grid-template-columns:repeat(2,1fr)}.chapter-meta{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.day{min-height:62px;padding:5px;font-size:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">UZAIRTRACKER<span style="color:var(--accent)">.</span></div>
+  <div class="tag">LEARN • TRACK • REVISE • ACHIEVE</div>
+  <div class="profile"><strong>Uzair Mustafa Sayyd</strong><small>Personal Study Workspace</small></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="dashboard">◈ Dashboard</button>
+    <button data-page="syllabus">▤ My Syllabus</button>
+    <button data-page="extras">＋ My Extra Chapters</button>
+    <button data-page="tasks">☑ Daily Tasks</button>
+    <button data-page="revisions">↻ Revision Planner</button>
+    <button data-page="timer">◷ Focus Timer</button>
+    <button data-page="tests">▣ Test Tracker</button>
+    <button data-page="calendar">▦ Study Calendar</button>
+    <button data-page="analytics">⌁ Analytics</button>
+    <button data-page="settings">⚙ Settings & Backup</button>
+  </nav>
+  <div class="footer-note">61 Chapters. Unlimited Goals.</div>
+</aside>
+<div class="mobile-overlay" id="overlay"></div>
+<main class="main">
+<header class="topbar">
+ <div><div class="eyebrow" id="todayLabel"></div><h1 id="pageTitle">Welcome back, Uzair!</h1><div class="muted" id="pageSubtitle">Every chapter completed brings you one step closer to your goals.</div></div>
+ <div class="top-actions"><span class="date-text muted" id="dateText"></span><button class="btn" id="themeBtn" title="Switch theme">☼ Theme</button><button class="btn menu-toggle" id="menuBtn">☰</button></div>
+</header>
+
+<section class="section active" id="page-dashboard">
+ <div class="grid stats" id="stats"></div>
+ <div class="grid two">
+  <div class="card"><h2>Overall Progress</h2><div class="stat-value" id="overallPct">0%</div><div class="progress"><span id="overallBar" style="width:0%"></span></div><div class="footer-note">Based on each chapter's checklist items.</div><div id="subjectProgress"></div></div>
+  <div class="card"><h2>Today at a glance</h2><div id="todaySummary" class="muted">No tasks planned.</div><div style="margin-top:16px" class="inline-actions"><button class="btn primary" data-go="tasks">Plan today</button><button class="btn" data-go="timer">Start focus timer</button></div><div class="footer-note" id="streakText"></div></div>
+ </div>
+ <div class="grid two" style="margin-top:16px">
+  <div class="card"><h2>Recent activity</h2><div id="recentActivity" class="muted">Your study activity will appear here.</div></div>
+  <div class="card"><h2>Study focus</h2><div id="focusSummary" class="muted">No completed focus sessions yet.</div></div>
+ </div>
+</section>
+
+<section class="section" id="page-syllabus">
+ <div class="toolbar"><input id="chapterSearch" placeholder="Search chapters, subjects or boards…"><select id="chapterFilter"><option value="all">All chapters</option><option value="not">Not started</option><option value="progress">In progress</option><option value="done">Completed</option><option value="mind">Pending mind map</option><option value="notes">Pending notes</option><option value="revision">Pending revision</option><option value="question">Pending question practice</option><option value="formula">Pending formula sheet</option><option value="exercise">Pending exercise</option></select><select id="chapterSort"><option value="original">Original order</option><option value="az">Name A–Z</option><option value="progress">Progress: high to low</option></select></div>
+ <div id="syllabusList" class="chapter-list"></div>
+</section>
+
+<section class="section" id="page-extras">
+ <div class="card"><h2>Add an extra chapter</h2><form id="extraForm" class="form-grid">
+  <div class="field"><label>Chapter name *</label><input name="name" required maxlength="120" placeholder="e.g. Human Physiology"></div>
+  <div class="field"><label>Subject name *</label><input name="subject" required maxlength="80" placeholder="e.g. Biology"></div>
+  <div class="field"><label>Board / Category</label><select name="board"><option>Maharashtra Board</option><option>NCERT / CBSE</option><option>Homi Bhabha Balvaidnyanik</option><option>Olympiad</option><option>Competitive Exam</option><option>Other</option></select></div>
+  <div class="field"><label>Priority</label><select name="priority"><option>Medium</option><option>High</option><option>Low</option></select></div>
+  <div class="field"><label>Target completion date</label><input name="target" type="date"></div>
+  <div class="field full"><label>Description (optional)</label><textarea name="description" placeholder="Add a short note…"></textarea></div>
+  <div class="full"><button class="btn primary">＋ Add chapter</button></div>
+ </form></div>
+ <div class="card" style="margin-top:16px"><h2>Your extra chapters <span class="muted" id="extraCount"></span></h2><div id="extraList" class="chapter-list"></div></div>
+</section>
+
+<section class="section" id="page-tasks">
+ <div class="card"><h2>Plan your day</h2><div class="toolbar"><div class="field"><label>Select date</label><input type="date" id="taskDate"></div><div class="field" style="flex:1"><label>New task</label><input id="taskInput" placeholder="What do you want to complete?"></div><div class="field"><label>Category</label><select id="taskCategory"><option>Other</option><option>Science</option><option>Mathematics</option><option>Lecture</option><option>Mind Map</option><option>Notes</option><option>Revision</option><option>Question Practice</option><option>Formula Sheet</option><option>Exercise</option><option>Test</option></select></div><div class="field"><label>Priority</label><select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></div><button class="btn primary" id="addTaskBtn" style="align-self:end">＋ Add task</button></div><div id="taskProgress"></div><div id="taskList"></div></div>
+</section>
+
+<section class="section" id="page-revisions">
+ <div class="card"><h2>Revision Planner</h2><p class="muted">Plan revision sessions for every chapter and track completion.</p><div class="toolbar"><select id="revisionFilter"><option value="all">All revisions</option><option value="pending">Pending</option><option value="overdue">Overdue</option><option value="done">Completed</option></select></div><div id="revisionList"></div></div>
+</section>
+
+<section class="section" id="page-timer">
+ <div class="card" style="text-align:center"><h2>Focus Timer</h2><div class="toolbar" style="justify-content:center"><button class="btn preset" data-min="25">25 min focus</button><button class="btn preset" data-min="45">45 min focus</button><button class="btn preset" data-min="60">60 min focus</button><button class="btn preset" data-min="5">5 min break</button><button class="btn preset" data-min="10">10 min break</button><div class="field"><label>Custom minutes</label><input id="customMinutes" type="number" min="1" max="240" value="30" style="width:100px"></div><button class="btn" id="customPreset">Set</button></div><div class="field" style="max-width:420px;margin:auto"><label>Session title (optional)</label><input id="sessionTitle" placeholder="e.g. Laws of Motion lecture"></div><div class="field" style="max-width:420px;margin:12px auto"><label>Subject (optional)</label><input id="sessionSubject" placeholder="e.g. Science"></div><div class="timer-ring"><div><div class="timer" id="timerDisplay">25:00</div><div class="muted" id="timerState">Ready to focus</div></div></div><div class="timer-controls"><button class="btn primary" id="timerStart">Start</button><button class="btn" id="timerPause">Pause</button><button class="btn" id="timerReset">Reset</button><button class="btn" id="timerStop">Stop</button></div><p class="muted" id="timerHint">Only completed sessions are added to your focus history.</p></div>
+ <div class="card" style="margin-top:16px"><h2>Focus history</h2><div id="focusHistory"></div></div>
+</section>
+
+<section class="section" id="page-tests">
+ <div class="card"><h2>Record a test</h2><form id="testForm" class="form-grid">
+  <div class="field"><label>Test name *</label><input name="name" required></div><div class="field"><label>Subject *</label><input name="subject" required></div>
+  <div class="field"><label>Chapter / topic</label><input name="topic"></div><div class="field"><label>Test date *</label><input name="date" type="date" required></div>
+  <div class="field"><label>Maximum marks *</label><input name="max" type="number" min="0.01" step="any" required></div><div class="field"><label>Marks obtained *</label><input name="marks" type="number" min="0" step="any" required></div>
+  <div class="field"><label>Correct questions (optional)</label><input name="correct" type="number" min="0"></div><div class="field"><label>Incorrect questions (optional)</label><input name="incorrect" type="number" min="0"></div>
+  <div class="field full"><label>Remarks</label><textarea name="remarks"></textarea></div><div class="full"><button class="btn primary">Save test result</button></div>
+ </form></div>
+ <div class="grid stats" id="testStats" style="margin-top:16px"></div><div class="card"><h2>Test records</h2><div id="testList"></div></div>
+</section>
+
+<section class="section" id="page-calendar">
+ <div class="card"><div class="inline-actions" style="justify-content:space-between"><h2>Study Calendar</h2><div><button class="btn small" id="prevMonth">←</button> <strong id="monthLabel"></strong> <button class="btn small" id="nextMonth">→</button></div></div><div class="calendar" id="calendarGrid"></div><div id="calendarDetail" class="footer-note">Select a date to view activity.</div></div>
+</section>
+
+<section class="section" id="page-analytics">
+ <div class="grid stats" id="analyticsStats"></div><div class="grid two"><div class="card"><h2>Subject progress</h2><div id="analyticsSubjects"></div></div><div class="card"><h2>Weekly study activity</h2><div id="weeklyChart" class="bar-chart"></div></div></div><div class="card" style="margin-top:16px"><h2>Activity completion across chapters</h2><div id="activityAnalytics"></div></div>
+</section>
+
+<section class="section" id="page-settings">
+ <div class="card"><h2>Personal settings</h2><div class="form-grid"><div class="field"><label>Website name</label><input value="UZAIRTRACKER" disabled></div><div class="field"><label>Profile name</label><input value="Uzair Mustafa Sayyd" disabled></div><div class="field"><label>Default timer duration (minutes)</label><input type="number" min="1" max="240" id="defaultTimer" value="25"></div><div class="field"><label>Daily study goal (minutes)</label><input type="number" min="0" max="1440" id="dailyGoal" value="120"></div></div><div class="inline-actions" style="margin-top:18px"><button class="btn primary" id="savePrefs">Save preferences</button><button class="btn" id="exportBtn">↓ Export backup</button><label class="btn" for="importFile">↑ Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden><button class="btn danger" id="resetBtn">Reset all data</button></div><p class="footer-note">Your information is stored in this browser on this device. It does not automatically synchronize between devices. Export backups regularly.</p></div>
+</section>
+</main></div>
+<div class="chapter-detail-overlay" id="chapterDetail"><div class="chapter-detail-inner"></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ACTS=['Lecture','Mind Map','Notes','Revision','Question Practice','Formula Sheet','Exercise'];
+const syllabus=[
+{subject:'Maharashtra Board Science',board:'Maharashtra Board',part:'Science and Technology',chapters:['Laws of Motion','Work and Energy','Current Electricity','Measurement of Matter','Acids, Bases and Salts','Classification of Plants','Energy Flow in an Ecosystem','Useful and Harmful Microbes','Environmental Management','Information Communication Technology (ICT)','Reflection of Light','Study of Sound','Carbon: An Important Element','Substances in Common Use','Life Processes in Living Organisms','Heredity and Variation','Introduction to Biotechnology','Observing Space: Telescopes']},
+{subject:'Maharashtra Board Mathematics',board:'Maharashtra Board',part:'Mathematics Part 1 — Algebra',chapters:['Sets','Real Numbers','Polynomials','Ratio and Proportion','Linear Equations in Two Variables','Financial Planning','Statistics']},
+{subject:'Maharashtra Board Mathematics',board:'Maharashtra Board',part:'Mathematics Part 2 — Geometry',chapters:['Basic Concepts in Geometry','Parallel Lines','Triangles','Constructions of Triangles','Quadrilaterals','Circle','Co-ordinate Geometry','Trigonometry','Surface Area and Volume']},
+{subject:'NCERT Exploration Science',board:'NCERT / CBSE',part:'Science — Exploration',chapters:['Exploration: Entering the World of Secondary Science','Cell: The Building Block of Life','Tissues in Action','Describing Motion Around Us','Exploring Mixtures and Their Separation','How Forces Affect Motion','Work, Energy, and Simple Machines','Journey Inside the Atom','Atomic Foundations of Matter','Sound Waves: Characteristics and Applications','Reproduction: How Life Continues','Patterns in Life: Diversity and Classification','Earth as a System: Energy, Matter, and Life']},
+{subject:'NCERT Ganita Manjari Mathematics',board:'NCERT / CBSE',part:'Ganita Manjari Part 1',chapters:['Orienting Yourself: The Use of Coordinates','Introduction to Linear Polynomials','The World of Numbers','Exploring Algebraic Identities','I’m Up and Down, and Round and Round','Measuring Space: Perimeter and Area','The Mathematics of Maybe: Introduction to Probability','Predicting What Comes Next: Exploring Sequences and Progressions']},
+{subject:'NCERT Ganita Manjari Mathematics',board:'NCERT / CBSE',part:'Ganita Manjari Part 2',chapters:['Propositions and Their Converses','How Quantities Combine: Understanding Data','The World of Algorithms','Quadrilaterals','Two Variables, One Line','Math of Space: Surface Area and Volume']}
+];
+const makeUid=()=>crypto.randomUUID?crypto.randomUUID():'id-'+Date.now()+'-'+Math.random().toString(36).slice(2,9);
+const makeChapter=(name,subject,board,part,index,custom=false)=>({
+ id:(custom?'x':'p')+'-'+(custom?makeUid():index),
+ name,subject,board,part,index,custom,
+ checklist:custom?[]:ACTS.map(title=>({id:makeUid(),title,done:false})),
+ understanding:0,revisionSessions:[],questionSessions:[],created:Date.now(),updated:Date.now()
+});
+const original=[];let ix=0;syllabus.forEach(group=>group.chapters.forEach(name=>original.push(makeChapter(name,group.subject,group.board,group.part,++ix))));
+const KEY='uzairtracker-v1';
+let state=load();
+function normalizeChapter(saved, base){
+ const c={...base,...(saved||{})};
+ const isCustom=!!(base?base.custom:c.custom);
+ if(Array.isArray(saved&&saved.checklist)){
+  c.checklist=saved.checklist.map((item,idx)=>({
+   id:item&&item.id?String(item.id):makeUid()+'-'+idx,
+   title:String(item&&item.title!=null?item.title:'Untitled item'),
+   done:!!(item&&item.done)
+  }));
+ }else if(!isCustom){
+  const old=Array.isArray(saved&&saved.activities)?saved.activities:[];
+  let mapped;
+  if(old.length===8)mapped=[!!old[0],!!old[2],!!old[3],!!(old[5]||old[6]||old[7]),false,false,false];
+  else mapped=Array.from({length:7},(_,i)=>!!old[i]);
+  c.checklist=ACTS.map((title,i)=>({id:makeUid()+'-'+i,title,done:mapped[i]}));
+ }else{
+  c.checklist=[];
+ }
+ delete c.activities;
+ c.revisionSessions=Array.isArray(c.revisionSessions)?c.revisionSessions:[];
+ c.questionSessions=Array.isArray(c.questionSessions)?c.questionSessions:[];
+ delete c.revisions; delete c.hardAttempted; delete c.hardSolved; delete c.hardRetry;
+ return c;
+}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.version===1){const saved=x.chapters||[];return {...x,chapters:[...original.map(o=>normalizeChapter(saved.find(c=>c.id===o.id),o)),...saved.filter(c=>c.custom).map(c=>normalizeChapter(c,c))]};}}catch(e){}return {version:1,chapters:original,tasks:[],tests:[],sessions:[],theme:'dark',prefs:{defaultTimer:25,dailyGoal:120},activity:[]};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast('Could not save: browser storage may be full.');}}
+// Chapter files are stored separately in IndexedDB so PDFs/images do not fill localStorage.
+const FILE_DB='uzairtracker-files-v1', FILE_STORE='chapterFiles';
+function openFileDB(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window)){reject(new Error('IndexedDB is not available in this browser.'));return;}const req=indexedDB.open(FILE_DB,1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(FILE_STORE)){const st=db.createObjectStore(FILE_STORE,{keyPath:'id'});st.createIndex('chapterId','chapterId',{unique:false});}};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('Could not open file storage.'));});}
+async function fileDB(action, value){const db=await openFileDB();return new Promise((resolve,reject)=>{const tx=db.transaction(FILE_STORE,action==='getAll'?'readonly':'readwrite'),store=tx.objectStore(FILE_STORE);let req;if(action==='getAll')req=store.index('chapterId').getAll(value);else if(action==='put')req=store.put(value);else if(action==='delete')req=store.delete(value);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('File storage failed.'));tx.oncomplete=()=>db.close();tx.onerror=()=>{db.close();reject(tx.error||new Error('File storage failed.'));};});}
+async function renderChapterFiles(chapterId){const host=$('#chapterFilesList');if(!host)return;host.innerHTML='<div class="muted">Loading saved files…</div>';try{const files=await fileDB('getAll',chapterId);if(!$('#chapterFilesList'))return;host.innerHTML=files.length?files.sort((a,b)=>a.added-b.added).map(f=>`<div class="file-item"><span class="file-icon">${f.type==='application/pdf'?'📄':'🖼️'}</span><span class="file-name"><b>${esc(f.name)}</b><small>${(f.size/1024/1024).toFixed(2)} MB</small></span><button class="btn small" data-file-open="${f.id}">Open</button><button class="btn small danger" data-file-delete="${f.id}">Delete</button></div>`).join(''):'<div class="empty">No images or PDFs added yet.</div>';
+host.querySelectorAll('[data-file-open]').forEach(btn=>btn.onclick=async()=>{try{const allFiles=await fileDB('getAll',chapterId),file=allFiles.find(x=>x.id===btn.dataset.fileOpen);if(!file)return;const url=URL.createObjectURL(file.blob);const tab=window.open(url,'_blank');if(!tab){const a=document.createElement('a');a.href=url;a.download=file.name;a.click();}setTimeout(()=>URL.revokeObjectURL(url),60000);}catch(e){toast('Could not open this file.');}});
+host.querySelectorAll('[data-file-delete]').forEach(btn=>btn.onclick=async()=>{if(!confirm('Delete this saved file?'))return;try{await fileDB('delete',btn.dataset.fileDelete);renderChapterFiles(chapterId);}catch(e){toast('Could not delete this file.');}});
+}catch(e){host.innerHTML='<div class="empty">File storage is unavailable in this browser.</div>';}}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2500)}
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const chkList=c=>Array.isArray(c.checklist)?c.checklist:[];
+const chkDone=c=>chkList(c).filter(x=>x.done).length;
+const pct=c=>{const list=chkList(c);return list.length?Math.round(chkDone(c)/list.length*100):0};
+const status=c=>{const list=chkList(c);if(!list.length)return 'Not Started';const p=pct(c);return p===100?'Completed':p===0?'Not Started':'In Progress'};
+const hasAct=(c,name)=>chkList(c).some(x=>String(x.title||'').trim().toLowerCase()===name.toLowerCase()&&x.done);
+const all=()=>state.chapters;
+const completed=arr=>arr.filter(c=>chkList(c).length>0&&pct(c)===100).length;
+function recordActivity(){const d=today();if(!state.activity.includes(d))state.activity.push(d);save()}
+function streak(){let set=new Set(state.activity),n=0,d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);while(set.has(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`)){n++;d.setDate(d.getDate()-1)}return n}
+function longestStreak(){let dates=[...new Set(state.activity)].sort(),best=0,cur=0,last=null;dates.forEach(s=>{let d=new Date(s+'T12:00:00');if(last&&(d-last)/86400000===1)cur++;else cur=1;best=Math.max(best,cur);last=d});return best}
+function focusMinutes(){return state.sessions.reduce((a,s)=>a+s.minutes,0)}
+function page(name){$$('.section').forEach(x=>x.classList.toggle('active',x.id==='page-'+name));$$('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===name));const titles={dashboard:['Welcome back, Uzair!','Every chapter completed brings you one step closer to your goals.'],syllabus:['My Syllabus','Click any chapter to open its complete study page.'],extras:['My Extra Chapters','Create and manage your own chapters.'],tasks:['Daily Tasks','Make a plan, then make progress.'],revisions:['Revision Planner','Plan and complete your revision sessions.'],timer:['Focus Timer','Protect your focus, one session at a time.'],tests:['Test Tracker','Record results and follow your progress.'],calendar:['Study Calendar','Your study activity, day by day.'],analytics:['Analytics','Insights based only on your saved data.'],settings:['Settings & Backup','Manage preferences and protect your data.']};$('#pageTitle').textContent=titles[name][0];$('#pageSubtitle').textContent=titles[name][1];$('#sidebar').classList.remove('open');$('#overlay').classList.remove('show');renderPage(name)}
+function renderPage(p){if(p==='dashboard')renderDashboard();if(p==='syllabus')renderSyllabus();if(p==='extras')renderExtras();if(p==='tasks')renderTasks();if(p==='revisions')renderRevisions();if(p==='timer')renderTimerHistory();if(p==='tests')renderTests();if(p==='calendar')renderCalendar();if(p==='analytics')renderAnalytics();if(p==='settings')renderPrefs()}
+function stat(label,value,note=''){return `<div class="card"><div class="stat-label">${label}</div><div class="stat-value">${value}</div><div class="stat-note">${note}</div></div>`}
+function renderDashboard(){let pre=all().filter(c=>!c.custom),extra=all().filter(c=>c.custom),avg=Math.round(all().reduce((a,c)=>a+pct(c),0)/(all().length||1));let tasks=state.tasks.filter(t=>t.date===today()),done=tasks.filter(t=>t.done).length;
+$('#stats').innerHTML=[stat('Original chapters','61','Fixed predefined syllabus'),stat('Extra chapters',extra.length,'Created by you'),stat('Total chapters',61+extra.length,'Original + extra'),stat('Completed chapters',completed(all()),'All checklist items done'),stat('Overall progress',avg+'%','Across all chapters'),stat("Today's tasks",`${done}/${tasks.length}`,'Completed / planned'),stat('Study streak',streak()+' days','Consecutive active days'),stat('Total focus time',focusMinutes()+' min','Completed sessions')].join('');
+$('#overallPct').textContent=avg+'%';$('#overallBar').style.width=avg+'%';
+let groups=[...new Set(pre.map(c=>c.part))];$('#subjectProgress').innerHTML=groups.map(g=>{let a=pre.filter(c=>c.part===g),v=Math.round(a.reduce((s,c)=>s+pct(c),0)/(a.length||1));return `<div class="subject-row"><header><span>${esc(g)}</span><b>${v}%</b></header><div class="progress"><span style="width:${v}%"></span></div></div>`}).join('');
+$('#todaySummary').innerHTML=tasks.length?`<b>${done} of ${tasks.length}</b> tasks completed (${Math.round(done/tasks.length*100)}%).<div class="progress" style="margin-top:10px"><span style="width:${done/tasks.length*100}%"></span></div>`:'No tasks planned for today.';
+$('#streakText').textContent=`Longest streak: ${longestStreak()} days · Active study days: ${state.activity.length}`;
+let recent=[...state.activity].sort().reverse().slice(0,5);$('#recentActivity').innerHTML=recent.length?recent.map(d=>`<div class="task"><span class="task-name">${d}</span><span class="pill">Study day</span></div>`).join(''):'Your study activity will appear here.';
+$('#focusSummary').textContent=state.sessions.length?`${state.sessions.length} completed sessions · ${focusMinutes()} total minutes.`:'No completed focus sessions yet.'}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function chapterHTML(c){
+ let p=pct(c),st=status(c),list=chkList(c),done=chkDone(c);
+ return `<article class="chapter" data-id="${c.id}">
+ <div class="chapter-head" data-open="${c.id}" role="button" tabindex="0" aria-label="Open ${esc(c.name)}">
+  <div class="chapter-num">${c.custom?'＋':c.index}</div>
+  <div class="chapter-title"><strong>${esc(c.name)}</strong><small>${esc(c.subject)} · ${esc(c.part||c.board)}</small></div>
+  <span class="pill">${done}/${list.length} items</span>
+  <span class="status ${st==='Completed'?'done':st==='In Progress'?'progressing':''}">${st}</span><b>${p}%</b><span aria-hidden="true">›</span>
+ </div></article>`;
+}
+function sessionMarkup(c,type){
+ const key=type==='revision'?'revisionSessions':'questionSessions';
+ const title=type==='revision'?'Revision Session':'Question Practice Session';
+ const items=c[key]||[];
+ return `<section class="session-section">
+  <div class="inline-actions" style="justify-content:space-between"><h3>${title}</h3><button class="btn small primary" data-add-session="${type}">＋ Add session</button></div>
+  <div class="session-list">${items.length?items.map((x,i)=>`<div class="task ${x.done?'done':''}">
+   <input type="checkbox" data-session-done="${type}:${i}" ${x.done?'checked':''}>
+   <span class="task-name"><b>${esc(x.title||title)}</b><br><small class="muted">${x.date?esc(x.date):'No date set'}</small></span>
+   <button class="btn small" data-session-edit="${type}:${i}">Edit</button>
+   <button class="btn small danger" data-session-delete="${type}:${i}">Delete</button>
+  </div>`).join(''):'<div class="empty">No sessions added yet. Use “Add session” to create one.</div>'}</div>
+ </section>`;
+}
+function checklistMarkup(c){
+ const list=chkList(c),done=chkDone(c),p=pct(c);
+ return `<div class="checklist-header">
+  <div><h2>Chapter Checklist</h2><p class="muted" id="detailChecklistNote">${list.length?`${done} of ${list.length} items completed (${p}%). Add, edit, delete, reorder, or check items anytime.`:'No checklist items yet (0% progress). Add checklist items manually below.'}</p></div>
+  <span class="pill" id="detailCount">${done} / ${list.length} completed</span>
+ </div>
+ <div class="checklist-add-bar">
+  <input id="newChecklistInput" type="text" maxlength="160" placeholder="Enter a checklist item (e.g. Watch Lectures, Solve Examples)…">
+  <button class="btn primary" type="button" id="addChecklistBtn">Add Checklist Item</button>
+ </div>
+ <div class="custom-checklist" id="chapterChecklistList">${list.length?list.map((item,idx)=>`<div class="custom-checklist-item ${item.done?'done':''}" data-chk-id="${esc(item.id)}">
+  <input type="checkbox" data-chk-toggle="${esc(item.id)}" ${item.done?'checked':''} aria-label="Toggle ${esc(item.title)}">
+  <span class="custom-checklist-label">${esc(item.title)}</span>
+  <div class="checklist-actions">
+   <button class="btn small" type="button" data-chk-up="${esc(item.id)}" ${idx===0?'disabled':''} title="Move up" aria-label="Move ${esc(item.title)} up">↑</button>
+   <button class="btn small" type="button" data-chk-down="${esc(item.id)}" ${idx===list.length-1?'disabled':''} title="Move down" aria-label="Move ${esc(item.title)} down">↓</button>
+   <button class="btn small" type="button" data-chk-edit="${esc(item.id)}">Edit</button>
+   <button class="btn small danger" type="button" data-chk-del="${esc(item.id)}">Delete</button>
+  </div>
+ </div>`).join(''):'<div class="empty">No checklist items yet. Click “Add Checklist Item” to create one.</div>'}</div>`;
+}
+function openChapterDetail(id){
+ const c=all().find(x=>x.id===id); if(!c)return;
+ c.checklist=chkList(c);
+ const p=pct(c);
+ $('#chapterDetail').querySelector('.chapter-detail-inner').innerHTML=`<div class="detail-top"><button class="btn" id="detailBack">← Back to chapters</button><span class="pill">${esc(c.subject)}</span>${c.custom?'<span class="pill">Extra Chapter</span>':'<span class="pill">Syllabus Chapter</span>'}</div>
+ <div class="detail-heading"><div class="eyebrow">${esc(c.part||c.board)}</div><h1>${esc(c.name)}</h1><div class="subject-row"><header><span>Chapter progress</span><b id="detailPct">${p}%</b></header><div class="progress"><span id="detailProgress" style="width:${p}%"></span></div></div></div>
+ <div class="card detail-card" id="detailChecklistCard">${checklistMarkup(c)}
+  <div class="chapter-meta"><div class="field"><label>Understanding: <b id="understandingLabel">${c.understanding}%</b></label><input type="range" min="0" max="100" step="5" id="detailUnderstanding" value="${c.understanding}"></div></div>
+ </div>
+ <div class="card detail-card"><div class="files-heading"><div><h2>Chapter Images & PDFs</h2><p class="muted">Add as many images and PDF files as your browser storage allows. They stay saved on this device.</p></div><label class="btn primary file-pick">＋ Add Images / PDFs<input type="file" id="chapterFileInput" accept="image/*,application/pdf,.pdf" multiple hidden></label></div><div id="chapterFilesList" class="chapter-files-list"></div></div>
+ <div class="card detail-card">${sessionMarkup(c,'revision')}</div>
+ <div class="card detail-card">${sessionMarkup(c,'question')}</div>
+ ${c.custom?`<div class="inline-actions"><button class="btn" id="detailEdit">Edit chapter details</button><button class="btn danger" id="detailDelete">Delete chapter</button></div>`:''}`;
+ $('#chapterDetail').classList.add('show');
+ renderChapterFiles(id);
+ $('#chapterFileInput').onchange=async e=>{const chosen=[...e.target.files];if(!chosen.length)return;for(const file of chosen){if(!(file.type.startsWith('image/')||file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf'))){toast('Only images and PDF files are allowed.');continue;}try{await fileDB('put',{id:makeUid(),chapterId:id,name:file.name,type:file.type||'application/octet-stream',size:file.size,added:Date.now(),blob:file});}catch(err){toast('Storage limit reached or file could not be saved. Try a smaller file.');break;}}e.target.value='';renderChapterFiles(id);};
+ $('#detailBack').onclick=()=>{$('#chapterDetail').classList.remove('show');renderSyllabus();renderExtras();renderDashboard()};
+
+ const refreshChecklistUI=(focusInput=false)=>{
+  const card=$('#detailChecklistCard');
+  if(!card)return;
+  const meta=$('#detailChecklistCard .chapter-meta');
+  const metaHtml=meta?meta.outerHTML:'';
+  card.innerHTML=checklistMarkup(c)+metaHtml;
+  const v=pct(c),list=chkList(c),done=chkDone(c);
+  $('#detailPct').textContent=v+'%';
+  $('#detailProgress').style.width=v+'%';
+  $('#detailUnderstanding').value=c.understanding;
+  $('#detailUnderstanding').oninput=e=>{c.understanding=+e.target.value;$('#understandingLabel').textContent=c.understanding+'%';c.updated=Date.now();save()};
+  bindChecklistEvents(focusInput);
+  renderDashboard();renderSyllabus();renderExtras();
+ };
+ const addChecklistItem=()=>{
+  const input=$('#newChecklistInput');
+  if(!input)return;
+  const title=input.value.trim();
+  if(!title){toast('Enter a checklist item name first.');input.focus();return;}
+  c.checklist.push({id:makeUid(),title,done:false});
+  c.updated=Date.now();
+  save();
+  toast('Checklist item added.');
+  refreshChecklistUI(true);
+ };
+ const bindChecklistEvents=(focusInput=false)=>{
+  const input=$('#newChecklistInput'),addBtn=$('#addChecklistBtn');
+  if(addBtn)addBtn.onclick=addChecklistItem;
+  if(input){
+   input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addChecklistItem();}};
+   if(focusInput)input.focus();
+  }
+  $('#chapterChecklistList').querySelectorAll('[data-chk-toggle]').forEach(el=>{
+   el.onchange=()=>{
+    const item=c.checklist.find(x=>x.id===el.dataset.chkToggle);
+    if(!item)return;
+    item.done=el.checked;
+    c.updated=Date.now();
+    if(el.checked)recordActivity();
+    else save();
+    refreshChecklistUI(false);
+   };
+  });
+  $('#chapterChecklistList').querySelectorAll('[data-chk-edit]').forEach(el=>{
+   el.onclick=()=>{
+    const item=c.checklist.find(x=>x.id===el.dataset.chkEdit);
+    if(!item)return;
+    const next=prompt('Edit checklist item name:',item.title);
+    if(next===null)return;
+    const trimmed=next.trim();
+    if(!trimmed){toast('Checklist item name cannot be empty.');return;}
+    item.title=trimmed;
+    c.updated=Date.now();
+    save();
+    toast('Checklist item updated.');
+    refreshChecklistUI(false);
+   };
+  });
+  $('#chapterChecklistList').querySelectorAll('[data-chk-del]').forEach(el=>{
+   el.onclick=()=>{
+    if(!confirm('Delete this checklist item?'))return;
+    c.checklist=c.checklist.filter(x=>x.id!==el.dataset.chkDel);
+    c.updated=Date.now();
+    save();
+    toast('Checklist item deleted.');
+    refreshChecklistUI(false);
+   };
+  });
+  $('#chapterChecklistList').querySelectorAll('[data-chk-up]').forEach(el=>{
+   el.onclick=()=>{
+    const idx=c.checklist.findIndex(x=>x.id===el.dataset.chkUp);
+    if(idx<=0)return;
+    const [moved]=c.checklist.splice(idx,1);
+    c.checklist.splice(idx-1,0,moved);
+    c.updated=Date.now();
+    save();
+    refreshChecklistUI(false);
+   };
+  });
+  $('#chapterChecklistList').querySelectorAll('[data-chk-down]').forEach(el=>{
+   el.onclick=()=>{
+    const idx=c.checklist.findIndex(x=>x.id===el.dataset.chkDown);
+    if(idx<0||idx>=c.checklist.length-1)return;
+    const [moved]=c.checklist.splice(idx,1);
+    c.checklist.splice(idx+1,0,moved);
+    c.updated=Date.now();
+    save();
+    refreshChecklistUI(false);
+   };
+  });
+ };
+ bindChecklistEvents(false);
+
+ $('#detailUnderstanding').oninput=e=>{c.understanding=+e.target.value;$('#understandingLabel').textContent=c.understanding+'%';c.updated=Date.now();save()};
+ $('#chapterDetail').querySelectorAll('[data-add-session]').forEach(btn=>btn.onclick=()=>{
+  const type=btn.dataset.addSession,key=type==='revision'?'revisionSessions':'questionSessions';
+  const title=prompt(type==='revision'?'Enter revision session name:':'Enter question practice session name:',type==='revision'?'Revision Session':'Question Practice Session');
+  if(title===null||!title.trim())return;
+  const date=prompt('Session date (YYYY-MM-DD), or leave blank:', '');
+  c[key].push({title:title.trim(),date:(date||'').trim(),done:false});c.updated=Date.now();save();openChapterDetail(id);
+ });
+ $('#chapterDetail').querySelectorAll('[data-session-done]').forEach(el=>el.onchange=()=>{
+  const [type,i]=el.dataset.sessionDone.split(':'),key=type==='revision'?'revisionSessions':'questionSessions';
+  c[key][+i].done=el.checked;c.updated=Date.now();if(el.checked)recordActivity();save();openChapterDetail(id);renderDashboard();
+ });
+ $('#chapterDetail').querySelectorAll('[data-session-edit]').forEach(el=>el.onclick=()=>{
+  const [type,i]=el.dataset.sessionEdit.split(':'),key=type==='revision'?'revisionSessions':'questionSessions',item=c[key][+i];
+  const title=prompt('Session name:',item.title);if(title===null)return;
+  const date=prompt('Session date (YYYY-MM-DD):',item.date||'');if(date===null)return;
+  item.title=title.trim()||item.title;item.date=date.trim();save();openChapterDetail(id);
+ });
+ $('#chapterDetail').querySelectorAll('[data-session-delete]').forEach(el=>el.onclick=()=>{
+  const [type,i]=el.dataset.sessionDelete.split(':'),key=type==='revision'?'revisionSessions':'questionSessions';
+  if(confirm('Delete this session?')){c[key].splice(+i,1);save();openChapterDetail(id)}
+ });
+ if(c.custom){
+  $('#detailEdit').onclick=()=>{let name=prompt('Chapter name',c.name);if(name===null)return;let subject=prompt('Subject name',c.subject);if(subject===null)return;c.name=name.trim()||c.name;c.subject=subject.trim()||c.subject;save();openChapterDetail(id);renderExtras()};
+  $('#detailDelete').onclick=()=>{if(confirm('Delete this extra chapter and its tracking data?')){state.chapters=state.chapters.filter(x=>x.id!==id);save();$('#chapterDetail').classList.remove('show');renderExtras();renderDashboard()}};
+ }
+}
+function bindChapterList(container){
+ container.querySelectorAll('[data-open]').forEach(el=>{
+  const open=()=>openChapterDetail(el.dataset.open);
+  el.onclick=open;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
+ });
+}
+function renderSyllabus(){let q=($('#chapterSearch').value||'').toLowerCase(),f=$('#chapterFilter').value,s=$('#chapterSort').value;let arr=all().filter(c=>!c.custom&&[c.name,c.subject,c.board,c.part].join(' ').toLowerCase().includes(q));arr=arr.filter(c=>f==='all'||(f==='not'&&pct(c)===0)||(f==='progress'&&pct(c)>0&&pct(c)<100)||(f==='done'&&chkList(c).length>0&&pct(c)===100)||(f==='mind'&&!hasAct(c,'Mind Map'))||(f==='notes'&&!hasAct(c,'Notes'))||(f==='revision'&&!hasAct(c,'Revision'))||(f==='question'&&!hasAct(c,'Question Practice'))||(f==='formula'&&!hasAct(c,'Formula Sheet'))||(f==='exercise'&&!hasAct(c,'Exercise')));if(s==='az')arr.sort((a,b)=>a.name.localeCompare(b.name));if(s==='progress')arr.sort((a,b)=>pct(b)-pct(a));let groups=[...new Set(arr.map(c=>c.part))];$('#syllabusList').innerHTML=groups.map(g=>`<div class="card"><h2>${esc(g)} <span class="muted">· ${arr.filter(c=>c.part===g).length} chapters</span></h2>${arr.filter(c=>c.part===g).map(chapterHTML).join('')}</div>`).join('')||'<div class="empty">No chapters match your search.</div>';bindChapterList($('#syllabusList'))}
+function renderExtras(){$('#extraCount').textContent=`(${all().filter(c=>c.custom).length})`;let arr=all().filter(c=>c.custom);$('#extraList').innerHTML=arr.length?arr.map(chapterHTML).join(''):'<div class="empty">Your extra chapter collection is empty. Add a chapter to get started.</div>';bindChapterList($('#extraList'))}
+$('#extraForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),c=makeChapter(f.get('name').trim(),f.get('subject').trim(),f.get('board'),f.get('board'),makeUid(),true);c.priority=f.get('priority');c.target=f.get('target');c.description=f.get('description');state.chapters.push(c);save();e.target.reset();renderExtras();renderDashboard();toast('New chapter added.')};
+function renderTasks(){let d=$('#taskDate').value||today();$('#taskDate').value=d;let arr=state.tasks.filter(t=>t.date===d),done=arr.filter(t=>t.done).length;$('#taskProgress').innerHTML=arr.length?`<div class="subject-row"><header><span>${done} completed · ${arr.length-done} remaining</span><b>${Math.round(done/arr.length*100)}%</b></header><div class="progress"><span style="width:${done/arr.length*100}%"></span></div></div>`:'<div class="empty">No tasks yet. Add your first task for this day.</div>';$('#taskList').innerHTML=arr.map(t=>`<div class="task ${t.done?'done':''}"><input type="checkbox" data-taskcheck="${t.id}" ${t.done?'checked':''}><span class="task-name">${esc(t.name)}</span><span class="pill">${esc(t.category)} · ${esc(t.priority)}</span><button class="btn small" data-taskedit="${t.id}">Edit</button><button class="btn small danger" data-taskdel="${t.id}">Delete</button></div>`).join('');$('#taskList').querySelectorAll('[data-taskcheck]').forEach(el=>el.onchange=()=>{let t=state.tasks.find(x=>x.id===el.dataset.taskcheck);t.done=el.checked;if(t.done)recordActivity();save();renderTasks();renderDashboard()});$('#taskList').querySelectorAll('[data-taskdel]').forEach(el=>el.onclick=()=>{state.tasks=state.tasks.filter(t=>t.id!==el.dataset.taskdel);save();renderTasks();renderDashboard()});$('#taskList').querySelectorAll('[data-taskedit]').forEach(el=>el.onclick=()=>{let t=state.tasks.find(x=>x.id===el.dataset.taskedit),v=prompt('Edit task',t.name);if(v&&v.trim()){t.name=v.trim();save();renderTasks()}})}
+$('#taskDate').value=today();$('#taskDate').onchange=renderTasks;$('#addTaskBtn').onclick=()=>{let name=$('#taskInput').value.trim();if(!name){toast('Enter a task first.');return}state.tasks.push({id:makeUid(),name,date:$('#taskDate').value||today(),category:$('#taskCategory').value,priority:$('#taskPriority').value,done:false});$('#taskInput').value='';save();renderTasks();renderDashboard();toast('Task added successfully.')};
+function renderRevisions(){
+ let f=$('#revisionFilter').value,items=[];
+ all().forEach(c=>(c.revisionSessions||[]).forEach((r,i)=>items.push({c,r,i})));
+ items=items.filter(x=>f==='all'||(f==='done'&&x.r.done)||(f==='pending'&&!x.r.done)||(f==='overdue'&&!x.r.done&&x.r.date&&x.r.date<today()));
+ $('#revisionList').innerHTML=items.length?items.map(({c,r,i})=>`<div class="task ${r.done?'done':''}"><input type="checkbox" data-rev="${c.id}:${i}" ${r.done?'checked':''}><span class="task-name"><b>${esc(c.name)}</b><br><small class="muted">${esc(r.title||'Revision Session')} · ${esc(c.subject)}</small></span><span class="pill">${r.done?'Completed':r.date?(r.date<today()?'Overdue':'Scheduled'):'No date'}</span></div>`).join(''):'<div class="empty">No revision sessions yet. Open a chapter and add a Revision Session.</div>';
+ $('#revisionList').querySelectorAll('[data-rev]').forEach(el=>el.onchange=()=>{let [id,i]=el.dataset.rev.split(':'),c=all().find(x=>x.id===id);c.revisionSessions[+i].done=el.checked;c.updated=Date.now();if(el.checked)recordActivity();save();renderRevisions();renderDashboard()});
+}
+$('#revisionFilter').onchange=renderRevisions;
+let duration=25*60,remaining=duration,endAt=null,tick=null,running=false;
+function fmt(s){return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
+function timerDraw(){if(running)remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));$('#timerDisplay').textContent=fmt(remaining);$('#timerState').textContent=running?'Focus session in progress':remaining===0?'Session complete':'Ready / Paused';if(running&&remaining===0)finishTimer()}
+function setDuration(m){duration=m*60;remaining=duration;running=false;clearInterval(tick);timerDraw();$('#timerStart').textContent='Start'}
+$$('.preset').forEach(b=>b.onclick=()=>setDuration(+b.dataset.min));$('#customPreset').onclick=()=>{let n=+$('#customMinutes').value;if(n>0&&n<=240)setDuration(n);else toast('Choose a duration from 1 to 240 minutes.')};
+$('#timerStart').onclick=()=>{if(running)return;if(remaining<=0)remaining=duration;running=true;endAt=Date.now()+remaining*1000;clearInterval(tick);tick=setInterval(timerDraw,250);$('#timerState').textContent='Focus session in progress'};
+$('#timerPause').onclick=()=>{if(!running)return;remaining=Math.max(0,Math.ceil((endAt-Date.now())/1000));running=false;clearInterval(tick);timerDraw()};
+$('#timerReset').onclick=()=>setDuration(duration/60);
+$('#timerStop').onclick=()=>{running=false;clearInterval(tick);remaining=duration;timerDraw()};
+function finishTimer(){running=false;clearInterval(tick);remaining=0;state.sessions.unshift({id:makeUid(),date:today(),minutes:duration/60,title:$('#sessionTitle').value.trim(),subject:$('#sessionSubject').value.trim()});recordActivity();save();timerDraw();renderTimerHistory();renderDashboard();toast('Focus session completed!')}
+function renderTimerHistory(){$('#focusHistory').innerHTML=state.sessions.length?state.sessions.slice(0,30).map(s=>`<div class="task"><span class="task-name">${esc(s.title||'Focus session')} <small class="muted">${esc(s.subject||'')}</small></span><b>${s.minutes} min</b><span class="pill">${s.date}</span></div>`).join(''):'<div class="empty">No completed focus sessions yet.</div>'}
+function renderTests(){let tests=state.tests,avg=tests.length?Math.round(tests.reduce((a,t)=>a+t.pct,0)/tests.length):0,latest=tests[0]?.pct??0,high=tests.length?Math.max(...tests.map(t=>t.pct)):0;$('#testStats').innerHTML=[stat('Tests recorded',tests.length),stat('Latest score',tests.length?latest+'%':'—'),stat('Average score',tests.length?avg+'%':'—'),stat('Highest score',tests.length?high+'%':'—')].join('');$('#testList').innerHTML=tests.length?`<table class="table"><thead><tr><th>Test</th><th>Subject</th><th>Date</th><th>Score</th><th></th></tr></thead><tbody>${tests.map(t=>`<tr><td>${esc(t.name)}<br><small class="muted">${esc(t.topic||'')}</small></td><td>${esc(t.subject)}</td><td>${t.date}</td><td><b>${t.marks}/${t.max} (${t.pct}%)</b></td><td><button class="btn small" data-testedit="${t.id}">Edit</button> <button class="btn small danger" data-testdel="${t.id}">Delete</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No tests recorded yet.</div>';$('#testList').querySelectorAll('[data-testdel]').forEach(b=>b.onclick=()=>{if(confirm('Delete this test record?')){state.tests=state.tests.filter(t=>t.id!==b.dataset.testdel);save();renderTests()}});$('#testList').querySelectorAll('[data-testedit]').forEach(b=>b.onclick=()=>{let t=state.tests.find(x=>x.id===b.dataset.testedit),m=prompt(`Marks obtained (maximum ${t.max})`,t.marks);if(m===null)return;m=+m;if(m<0||m>t.max||!Number.isFinite(m)){toast('Invalid marks.');return}t.marks=m;t.pct=Math.round(m/t.max*100);save();renderTests()})}
+$('#testForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),max=+f.get('max'),marks=+f.get('marks');if(max<=0||marks<0||marks>max){toast('Marks must be between zero and maximum marks.');return}state.tests.unshift({id:makeUid(),name:f.get('name'),subject:f.get('subject'),topic:f.get('topic'),date:f.get('date'),max,marks,pct:Math.round(marks/max*100),correct:f.get('correct'),incorrect:f.get('incorrect'),remarks:f.get('remarks')});recordActivity();save();e.target.reset();e.target.elements.date.value=today();renderTests();renderDashboard();toast('Test result saved.')};
+let calDate=new Date(),selectedDate=today();
+function renderCalendar(){let y=calDate.getFullYear(),m=calDate.getMonth();$('#monthLabel').textContent=calDate.toLocaleDateString(undefined,{month:'long',year:'numeric'});let first=new Date(y,m,1),start=first.getDay(),days=new Date(y,m+1,0).getDate(),html=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="muted" style="padding:8px;text-align:center">${x}</div>`).join('');for(let i=0;i<start;i++)html+='<div class="day muted-day"></div>';for(let d=1;d<=days;d++){let key=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,has=state.activity.includes(key)||state.tasks.some(t=>t.date===key&&t.done)||state.sessions.some(s=>s.date===key);html+=`<div class="day ${key===today()?'today':''}" data-day="${key}"><b>${d}</b>${has?'<div class="dot"></div>':''}</div>`}$('#calendarGrid').innerHTML=html;$('#calendarGrid').querySelectorAll('[data-day]').forEach(el=>el.onclick=()=>{selectedDate=el.dataset.day;let tasks=state.tasks.filter(t=>t.date===selectedDate),sessions=state.sessions.filter(s=>s.date===selectedDate);$('#calendarDetail').textContent=`${selectedDate}: ${tasks.filter(t=>t.done).length}/${tasks.length} tasks completed · ${sessions.reduce((a,s)=>a+s.minutes,0)} focus minutes · ${state.activity.includes(selectedDate)?'Study activity recorded':'No recorded chapter activity'}.`})}
+$('#prevMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()-1);renderCalendar()};$('#nextMonth').onclick=()=>{calDate.setMonth(calDate.getMonth()+1);renderCalendar()};
+function renderAnalytics(){let chapters=all(),pre=chapters.filter(c=>!c.custom),extra=chapters.filter(c=>c.custom);$('#analyticsStats').innerHTML=[stat('Predefined chapters',61),stat('Extra chapters',extra.length),stat('In progress',chapters.filter(c=>pct(c)>0&&pct(c)<100).length),stat('Not started',chapters.filter(c=>pct(c)===0).length)].join('');let groups=[...new Set(pre.map(c=>c.part))];$('#analyticsSubjects').innerHTML=groups.map(g=>{let a=pre.filter(c=>c.part===g),v=Math.round(a.reduce((s,c)=>s+pct(c),0)/a.length);return `<div class="subject-row"><header><span>${esc(g)}</span><b>${v}%</b></header><div class="progress"><span style="width:${v}%"></span></div></div>`}).join('')+`<div class="subject-row"><header><span>Extra chapters</span><b>${extra.length?Math.round(extra.reduce((s,c)=>s+pct(c),0)/extra.length):0}%</b></header><div class="progress"><span style="width:${extra.length?extra.reduce((s,c)=>s+pct(c),0)/extra.length:0}%"></span></div></div>`;
+let days=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;days.push({key,label:d.toLocaleDateString(undefined,{weekday:'short'}),minutes:state.sessions.filter(s=>s.date===key).reduce((a,s)=>a+s.minutes,0)})}let max=Math.max(1,...days.map(x=>x.minutes));$('#weeklyChart').innerHTML=days.map(d=>`<div class="bar" style="height:${Math.max(3,d.minutes/max*125)}px" title="${d.minutes} minutes"><small>${d.label}</small></div>`).join('');
+$('#activityAnalytics').innerHTML=ACTS.map(a=>{let n=chapters.filter(c=>hasAct(c,a)).length;return `<div class="subject-row"><header><span>${a}</span><b>${n}/${chapters.length}</b></header><div class="progress"><span style="width:${n/(chapters.length||1)*100}%"></span></div></div>`}).join('')}
+function renderPrefs(){$('#defaultTimer').value=state.prefs.defaultTimer;$('#dailyGoal').value=state.prefs.dailyGoal}
+$('#savePrefs').onclick=()=>{state.prefs.defaultTimer=Math.max(1,Math.min(240,+$('#defaultTimer').value||25));state.prefs.dailyGoal=Math.max(0,+$('#dailyGoal').value||0);save();toast('Preferences saved.')};
+$('#exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='uzairtracker-backup.json';a.click();URL.revokeObjectURL(url);toast('Backup downloaded.')};
+$('#importFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let x=JSON.parse(await file.text());if(x.version!==1||!Array.isArray(x.chapters)||!Array.isArray(x.tasks)||!Array.isArray(x.tests))throw Error('Invalid backup format');if(!confirm('Replace all current tracker data with this backup?'))return;let merged={...x,chapters:[...original.map(o=>normalizeChapter((x.chapters||[]).find(c=>c.id===o.id),o)),...(x.chapters||[]).filter(c=>c.custom).map(c=>normalizeChapter(c,c))]};state=merged;save();location.reload()}catch(err){toast('Backup could not be imported: invalid file.')}finally{e.target.value=''}};
+$('#resetBtn').onclick=()=>{if(confirm('Reset ALL saved tracker data? This cannot be undone. Export a backup first if needed.')){localStorage.removeItem(KEY);location.reload()}};
+const themeOrder=['dark','light','pearl','mint'];
+const themeNames={dark:'Dark',light:'Clean Light',pearl:'Warm Pearl',mint:'Soft Mint'};
+function applyTheme(){if(!themeOrder.includes(state.theme))state.theme='dark';document.documentElement.dataset.theme=state.theme;$('#themeBtn').textContent=`Theme: ${themeNames[state.theme]} · ${themeOrder.indexOf(state.theme)+1}/4`;}
+$('#themeBtn').onclick=()=>{state.theme=themeOrder[(themeOrder.indexOf(state.theme)+1)%themeOrder.length];applyTheme();save()};
+applyTheme();
+$('#nav').onclick=e=>{let b=e.target.closest('[data-page]');if(b)page(b.dataset.page)};
+$$('[data-go]').forEach(b=>b.onclick=()=>page(b.dataset.go));
+$('#chapterSearch').oninput=renderSyllabus;$('#chapterFilter').onchange=renderSyllabus;$('#chapterSort').onchange=renderSyllabus;
+$('#menuBtn').onclick=()=>{$('#sidebar').classList.toggle('open');$('#overlay').classList.toggle('show')};$('#overlay').onclick=()=>{$('#sidebar').classList.remove('open');$('#overlay').classList.remove('show')};
+$('#todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('#dateText').textContent=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'});
+$('#testForm').elements.date.value=today();setDuration(state.prefs.defaultTimer||25);renderDashboard();
+</script>
+</body></html>
