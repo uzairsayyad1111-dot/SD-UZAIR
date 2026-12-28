@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sunrise">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff4e8">
+<title>UZAIR’S LEGACY — Personal Academic Workspace</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+/* UZAIR’S LEGACY — 25 themes: 20 light + 5 dark. New visitors start in a light theme. */
+:root,[data-theme="midnight"]{--bg:#0b1020;--side:#11182b;--card:#182238;--card2:#202d47;--text:#f8fafc;--muted:#aab5cd;--line:#2a3854;--accent:#8b7cff;--accent2:#48c6ef;--good:#4ade80;--warn:#fbbf24;--danger:#fb7185;--shadow:0 16px 40px #0004}
+[data-theme="porcelain"]{--bg:#f5f7fb;--side:#fff;--card:#fff;--card2:#edf1f8;--text:#172033;--muted:#65728a;--line:#dfe5ef;--accent:#536dfe;--accent2:#16a6b6;--good:#168653;--warn:#c27a13;--danger:#d9485f;--shadow:0 12px 30px #26324a12}
+[data-theme="ivory"]{--bg:#f7f3e9;--side:#fffdf7;--card:#fffdf8;--card2:#eee8d9;--text:#342e24;--muted:#817665;--line:#e5dccb;--accent:#9b6b36;--accent2:#bd9859;--good:#43845b;--warn:#b7791f;--danger:#c65353;--shadow:0 12px 30px #57432a12}
+[data-theme="pearl"]{--bg:#f1f2f5;--side:#fff;--card:#fff;--card2:#e8eaf0;--text:#252936;--muted:#747b8c;--line:#dfe2e9;--accent:#667085;--accent2:#9aabc4;--good:#39805c;--warn:#b7791f;--danger:#c94b5b;--shadow:0 12px 30px #26324a10}
+[data-theme="sage"]{--bg:#edf4ef;--side:#fbfefb;--card:#fff;--card2:#e1ebe3;--text:#20352a;--muted:#687d70;--line:#d4e2d7;--accent:#477b5c;--accent2:#79a995;--good:#27834e;--warn:#a96d1a;--danger:#c44d5d;--shadow:0 12px 30px #234b3b12}
+[data-theme="mist"]{--bg:#eff5f8;--side:#fbfdff;--card:#fff;--card2:#e3edf2;--text:#1e3440;--muted:#6c818c;--line:#d8e5eb;--accent:#397d9b;--accent2:#63b6c5;--good:#27845d;--warn:#b7791f;--danger:#c65362;--shadow:0 12px 30px #1b465412}
+[data-theme="lavender"]{--bg:#f3f0fa;--side:#fdfbff;--card:#fff;--card2:#eae5f5;--text:#302746;--muted:#7a718e;--line:#e0d9ef;--accent:#8064bd;--accent2:#aa8de0;--good:#38815d;--warn:#b7791f;--danger:#c65362;--shadow:0 12px 30px #38235c12}
+[data-theme="blush"]{--bg:#faf1f1;--side:#fffafa;--card:#fff;--card2:#f3e5e7;--text:#3d2930;--muted:#8b737b;--line:#ecdde1;--accent:#b45d79;--accent2:#d58a9e;--good:#43845b;--warn:#b7791f;--danger:#c65362;--shadow:0 12px 30px #5c243412}
+[data-theme="sky"]{--bg:#eef5fc;--side:#fbfdff;--card:#fff;--card2:#e2edf8;--text:#1d3047;--muted:#6b7e96;--line:#d7e4f1;--accent:#3978c6;--accent2:#5db5d7;--good:#27845d;--warn:#b7791f;--danger:#c65362;--shadow:0 12px 30px #183b5e12}
+[data-theme="sand"]{--bg:#f5f0e8;--side:#fffdf9;--card:#fffdf9;--card2:#ebe2d5;--text:#382f25;--muted:#837668;--line:#e4d9ca;--accent:#a46d43;--accent2:#c59a6b;--good:#43845b;--warn:#b7791f;--danger:#c65353;--shadow:0 12px 30px #57432a12}
+[data-theme="frost"]{--bg:#f0f4f7;--side:#fff;--card:#fff;--card2:#e7edf2;--text:#263442;--muted:#71808d;--line:#dce4ea;--accent:#587b91;--accent2:#8bb8c8;--good:#39805c;--warn:#b7791f;--danger:#c65362;--shadow:0 12px 30px #26374610}
+[data-theme="obsidian"]{--bg:#101114;--side:#17191e;--card:#202329;--card2:#2a2e36;--text:#f4f5f7;--muted:#a3a8b2;--line:#383d47;--accent:#c0a2ff;--accent2:#8bc5ff;--good:#5bd49a;--warn:#f0bd63;--danger:#ff7b8b;--shadow:0 16px 40px #0006}
+[data-theme="forest"]{--bg:#0b1713;--side:#10221b;--card:#173027;--card2:#204034;--text:#edf8f1;--muted:#a0b9aa;--line:#2a4a3b;--accent:#65c58a;--accent2:#8bd7bd;--good:#72d69b;--warn:#e7bd69;--danger:#f08083;--shadow:0 16px 40px #0005}
+[data-theme="amethyst"]{--bg:#171126;--side:#201735;--card:#2a2042;--card2:#382b54;--text:#f6f0ff;--muted:#b8aaca;--line:#493a65;--accent:#b18aff;--accent2:#e0a2f4;--good:#6bd6a0;--warn:#f0bd63;--danger:#ff8297;--shadow:0 16px 40px #0005}
+[data-theme="ocean"]{--bg:#071923;--side:#0b2431;--card:#103143;--card2:#174257;--text:#effaff;--muted:#9bb9c8;--line:#245064;--accent:#39b8d4;--accent2:#6bd6e8;--good:#61d69b;--warn:#f0c36d;--danger:#ff8290;--shadow:0 16px 40px #0005}
+[data-theme="tiger"]{--bg:#130b06;--side:#1b1009;--card:#21160e;--card2:#302014;--text:#fff4df;--muted:#c4a98a;--line:#56351d;--accent:#ff8a1e;--accent2:#ffd166;--good:#8bd49b;--warn:#ffd166;--danger:#ff7777;--shadow:0 16px 40px #0007}
+[data-theme="galaxy"]{--bg:#090817;--side:#130f28;--card:#1c1738;--card2:#29204b;--text:#f5efff;--muted:#b7a9d3;--line:#443466;--accent:#a78bfa;--accent2:#ec8cff;--good:#7ee0b2;--warn:#f7c873;--danger:#ff8297;--shadow:0 16px 40px #0007}
+[data-theme="summit"]{--bg:#101820;--side:#17232d;--card:#202f3a;--card2:#2b3e4b;--text:#f1f7fa;--muted:#a9bbc5;--line:#3c5360;--accent:#77b7d7;--accent2:#b7d9e8;--good:#85d3a1;--warn:#e9c47a;--danger:#ff8990;--shadow:0 16px 40px #0007}
+[data-theme="ember"]{--bg:#180909;--side:#250e0d;--card:#321614;--card2:#48201b;--text:#fff0e9;--muted:#d2aaa0;--line:#63332b;--accent:#f05a36;--accent2:#ffb347;--good:#8bd49b;--warn:#ffca72;--danger:#ff7777;--shadow:0 16px 40px #0007}
+[data-theme="emerald-night"]{--bg:#06140f;--side:#0b2118;--card:#123025;--card2:#1a4032;--text:#edfff5;--muted:#a2c4b1;--line:#285340;--accent:#42c98a;--accent2:#a2e6bf;--good:#8de0ad;--warn:#e9c47a;--danger:#ff8990;--shadow:0 16px 40px #0007}
+[data-theme="aurora"]{--bg:#07131c;--side:#0d202b;--card:#132c38;--card2:#1b3b48;--text:#effcff;--muted:#a5c3c9;--line:#28505a;--accent:#5eead4;--accent2:#a78bfa;--good:#8de0ad;--warn:#e9c47a;--danger:#ff8990;--shadow:0 16px 40px #0007}
+[data-theme="city"]{--bg:#10131b;--side:#191f2b;--card:#242d3b;--card2:#303c4d;--text:#f4f7fb;--muted:#aab5c5;--line:#3c4a5e;--accent:#e5b86b;--accent2:#8ab4d8;--good:#8de0ad;--warn:#e9c47a;--danger:#ff8990;--shadow:0 16px 40px #0007}
+[data-theme="desert"]{--bg:#1a120c;--side:#271b11;--card:#352518;--card2:#493321;--text:#fff4e5;--muted:#c9ad8d;--line:#63462b;--accent:#e9a34a;--accent2:#f0cf91;--good:#8de0ad;--warn:#ffd166;--danger:#ff8990;--shadow:0 16px 40px #0007}
+[data-theme="marble"]{--bg:#15171c;--side:#20242b;--card:#2b3039;--card2:#383f4b;--text:#f6f7f9;--muted:#b3bac5;--line:#454e5d;--accent:#d5dbe5;--accent2:#9db2ca;--good:#8de0ad;--warn:#e9c47a;--danger:#ff8990;--shadow:0 16px 40px #0007}
+[data-theme="coast"]{--bg:#071820;--side:#0c2630;--card:#123541;--card2:#1a4855;--text:#effcff;--muted:#a3c4ca;--line:#2b5964;--accent:#49c6c2;--accent2:#f2c078;--good:#8de0ad;--warn:#e9c47a;--danger:#ff8990;--shadow:0 16px 40px #0007}
+
+
+
+/* LIGHT SCENIC THEMES — bright photo backgrounds with readable translucent surfaces */
+[data-theme="sunrise"]{--bg:#fff4e8;--side:rgba(255,250,244,.94);--card:rgba(255,255,255,.91);--card2:#ffead8;--text:#392719;--muted:#826b58;--line:#ead6c3;--accent:#e47735;--accent2:#f2b85b;--good:#36845a;--warn:#a86b16;--danger:#c65353;--shadow:0 12px 30px #6a3b1b16}
+[data-theme="botanical"]{--bg:#edf6e9;--side:rgba(249,255,246,.94);--card:rgba(255,255,255,.92);--card2:#e1efd9;--text:#203923;--muted:#667b68;--line:#d1e2ce;--accent:#4d8955;--accent2:#9abf72;--good:#27834e;--warn:#a96d1a;--danger:#c44d5d;--shadow:0 12px 30px #244b2a14}
+[data-theme="coastal-day"]{--bg:#eaf7fb;--side:rgba(248,254,255,.94);--card:rgba(255,255,255,.92);--card2:#dff0f5;--text:#1c3946;--muted:#64808a;--line:#cfe3e9;--accent:#2389a5;--accent2:#65c6d4;--good:#27845d;--warn:#a96d1a;--danger:#c65362;--shadow:0 12px 30px #1b465412}
+[data-theme="alpine-day"]{--bg:#f0f6fa;--side:rgba(250,253,255,.95);--card:rgba(255,255,255,.93);--card2:#e3edf4;--text:#263c4d;--muted:#718392;--line:#d7e3eb;--accent:#5687b0;--accent2:#a6c9df;--good:#39805c;--warn:#a96d1a;--danger:#c65362;--shadow:0 12px 30px #26374612}
+[data-theme="sakura"]{--bg:#fff1f4;--side:rgba(255,250,251,.95);--card:rgba(255,255,255,.93);--card2:#f8e2e9;--text:#482d39;--muted:#927482;--line:#eed8e0;--accent:#c66a91;--accent2:#e6a8bd;--good:#43845b;--warn:#a96d1a;--danger:#c65362;--shadow:0 12px 30px #5c243412}
+[data-theme="mediterranean"]{--bg:#f5f4e9;--side:rgba(255,255,249,.95);--card:rgba(255,255,255,.93);--card2:#e8eee0;--text:#304039;--muted:#788579;--line:#dfe5d6;--accent:#648b73;--accent2:#d1a65d;--good:#39805c;--warn:#a96d1a;--danger:#c65362;--shadow:0 12px 30px #354b3212}
+[data-theme="cloud"]{--bg:#f2f5fb;--side:rgba(252,253,255,.95);--card:rgba(255,255,255,.94);--card2:#e8edf7;--text:#29364c;--muted:#758198;--line:#dce3ef;--accent:#718bc2;--accent2:#a9bce5;--good:#39805c;--warn:#a96d1a;--danger:#c65362;--shadow:0 12px 30px #26324a12}
+[data-theme="autumn-day"]{--bg:#fbf1e5;--side:rgba(255,251,246,.95);--card:rgba(255,255,255,.93);--card2:#f2e3d1;--text:#463323;--muted:#897765;--line:#e9d9c6;--accent:#b66c39;--accent2:#d7a35f;--good:#43845b;--warn:#a96d1a;--danger:#c65353;--shadow:0 12px 30px #57432a12}
+[data-theme="meadow"]{--bg:#f0f7e9;--side:rgba(251,255,247,.95);--card:rgba(255,255,255,.93);--card2:#e5efd9;--text:#30402b;--muted:#7a886e;--line:#dbe6cf;--accent:#7c9b45;--accent2:#c2ce79;--good:#39805c;--warn:#a96d1a;--danger:#c65362;--shadow:0 12px 30px #354b3212}
+[data-theme="architecture"]{--bg:#f3f1ed;--side:rgba(255,255,255,.95);--card:rgba(255,255,255,.94);--card2:#e9e6e0;--text:#343434;--muted:#77736d;--line:#dfdcd5;--accent:#77736d;--accent2:#b9a88d;--good:#39805c;--warn:#a96d1a;--danger:#c65362;--shadow:0 12px 30px #33312d12}
+html[data-theme="sunrise"] body{background-image:linear-gradient(rgba(255,248,239,.60),rgba(255,248,239,.76)),url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1920")}
+html[data-theme="botanical"] body{background-image:linear-gradient(rgba(242,250,239,.62),rgba(242,250,239,.78)),url("https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1920")}
+html[data-theme="coastal-day"] body{background-image:linear-gradient(rgba(235,249,252,.58),rgba(235,249,252,.76)),url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920")}
+html[data-theme="alpine-day"] body{background-image:linear-gradient(rgba(242,248,252,.58),rgba(242,248,252,.76)),url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920")}
+html[data-theme="sakura"] body{background-image:linear-gradient(rgba(255,243,247,.60),rgba(255,243,247,.78)),url("https://images.unsplash.com/photo-1522383225653-ed111181a951?w=1920")}
+html[data-theme="mediterranean"] body{background-image:linear-gradient(rgba(250,249,238,.60),rgba(250,249,238,.78)),url("https://images.unsplash.com/photo-1533105079780-92b9be482077?w=1920")}
+html[data-theme="cloud"] body{background-image:linear-gradient(rgba(246,248,253,.66),rgba(246,248,253,.80)),url("https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=1920")}
+html[data-theme="autumn-day"] body{background-image:linear-gradient(rgba(252,244,234,.60),rgba(252,244,234,.78)),url("https://images.unsplash.com/photo-1473448912268-2022ce9509d8?w=1920")}
+html[data-theme="meadow"] body{background-image:linear-gradient(rgba(244,250,236,.60),rgba(244,250,236,.78)),url("https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1920")}
+html[data-theme="architecture"] body{background-image:linear-gradient(rgba(247,246,243,.64),rgba(247,246,243,.80)),url("https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=1920")}
+html[data-theme="sunrise"] .sidebar,html[data-theme="botanical"] .sidebar,html[data-theme="coastal-day"] .sidebar,html[data-theme="alpine-day"] .sidebar,html[data-theme="sakura"] .sidebar,html[data-theme="mediterranean"] .sidebar,html[data-theme="cloud"] .sidebar,html[data-theme="autumn-day"] .sidebar,html[data-theme="meadow"] .sidebar,html[data-theme="architecture"] .sidebar{background:var(--side);border-color:var(--line)}
+html[data-theme="sunrise"] .brand,html[data-theme="botanical"] .brand,html[data-theme="coastal-day"] .brand,html[data-theme="alpine-day"] .brand,html[data-theme="sakura"] .brand,html[data-theme="mediterranean"] .brand,html[data-theme="cloud"] .brand,html[data-theme="autumn-day"] .brand,html[data-theme="meadow"] .brand,html[data-theme="architecture"] .brand{background:none;color:var(--accent);filter:none}
+html[data-theme="sunrise"] .brand span,html[data-theme="botanical"] .brand span,html[data-theme="coastal-day"] .brand span,html[data-theme="alpine-day"] .brand span,html[data-theme="sakura"] .brand span,html[data-theme="mediterranean"] .brand span,html[data-theme="cloud"] .brand span,html[data-theme="autumn-day"] .brand span,html[data-theme="meadow"] .brand span,html[data-theme="architecture"] .brand span{background:none;color:var(--accent)!important}
+html[data-theme="sunrise"] .tag,html[data-theme="botanical"] .tag,html[data-theme="coastal-day"] .tag,html[data-theme="alpine-day"] .tag,html[data-theme="sakura"] .tag,html[data-theme="mediterranean"] .tag,html[data-theme="cloud"] .tag,html[data-theme="autumn-day"] .tag,html[data-theme="meadow"] .tag,html[data-theme="architecture"] .tag{color:var(--muted)}
+html[data-theme="sunrise"] .profile,html[data-theme="botanical"] .profile,html[data-theme="coastal-day"] .profile,html[data-theme="alpine-day"] .profile,html[data-theme="sakura"] .profile,html[data-theme="mediterranean"] .profile,html[data-theme="cloud"] .profile,html[data-theme="autumn-day"] .profile,html[data-theme="meadow"] .profile,html[data-theme="architecture"] .profile{background:var(--card);border-color:var(--line)}
+html[data-theme="sunrise"] .topbar h1,html[data-theme="botanical"] .topbar h1,html[data-theme="coastal-day"] .topbar h1,html[data-theme="alpine-day"] .topbar h1,html[data-theme="sakura"] .topbar h1,html[data-theme="mediterranean"] .topbar h1,html[data-theme="cloud"] .topbar h1,html[data-theme="autumn-day"] .topbar h1,html[data-theme="meadow"] .topbar h1,html[data-theme="architecture"] .topbar h1{background:none;color:var(--text);text-shadow:none}
+
+*{box-sizing:border-box}body{margin:0;background-color:var(--bg);background-image:linear-gradient(rgba(3,5,9,.78),rgba(3,5,9,.88)),url("https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=1920");background-size:cover;background-position:center;background-attachment:fixed;color:var(--text);font:14px Inter,system-ui,sans-serif}
+html[data-theme="tiger"] body{background-image:linear-gradient(rgba(5,4,3,.72),rgba(5,4,3,.86)),url("https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=1920")}
+html[data-theme="galaxy"] body{background-image:linear-gradient(rgba(5,4,18,.72),rgba(5,4,18,.88)),url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1920")}
+html[data-theme="summit"] body{background-image:linear-gradient(rgba(5,12,18,.72),rgba(5,12,18,.88)),url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1920")}
+html[data-theme="ember"] body{background-image:linear-gradient(rgba(15,3,2,.72),rgba(15,3,2,.88)),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1920")}
+html[data-theme="emerald-night"] body{background-image:linear-gradient(rgba(2,12,8,.72),rgba(2,12,8,.88)),url("https://images.unsplash.com/photo-1448375240586-882707db888b?w=1920")}
+html[data-theme="aurora"] body{background-image:linear-gradient(rgba(2,10,18,.68),rgba(2,10,18,.88)),url("https://images.unsplash.com/photo-1531366936337-7c912a4589a7?w=1920")}
+html[data-theme="city"] body{background-image:linear-gradient(rgba(5,8,14,.72),rgba(5,8,14,.88)),url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?w=1920")}
+html[data-theme="desert"] body{background-image:linear-gradient(rgba(15,8,3,.68),rgba(15,8,3,.88)),url("https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=1920")}
+html[data-theme="marble"] body{background-image:linear-gradient(rgba(8,10,14,.72),rgba(8,10,14,.88)),url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920")}
+html[data-theme="coast"] body{background-image:linear-gradient(rgba(2,12,17,.68),rgba(2,12,17,.88)),url("https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=1920")}
+
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.app{min-height:100vh;display:grid;grid-template-columns:255px 1fr}.sidebar{background:var(--side);border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}.brand{font:800 24px Outfit;letter-spacing:.5px}.tag{font-size:10px;letter-spacing:1.6px;color:var(--muted);margin:6px 0 28px}.profile{padding:14px;border:1px solid var(--line);border-radius:16px;margin-bottom:22px;background:var(--card)}.profile strong{display:block;font:600 14px Outfit}.profile small{color:var(--muted)}.nav-label{font-size:10px;color:var(--muted);letter-spacing:1.5px;margin:20px 10px 8px}.nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:var(--muted);padding:12px;border-radius:11px;text-align:left;margin:3px 0}.nav button.active,.nav button:hover{background:var(--card2);color:var(--text)}.nav button.active{box-shadow:inset 3px 0 var(--accent)}.main{min-width:0;padding:26px clamp(16px,3vw,42px) 60px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:30px}.eyebrow{color:var(--muted);font-size:12px}.topbar h1{font:700 clamp(23px,3vw,32px) Outfit;margin:5px 0}.top-actions{display:flex;gap:9px;align-items:center}.btn{border:1px solid var(--line);background:var(--card);color:var(--text);padding:10px 14px;border-radius:10px;font-weight:600;transition:border-color .15s,background .15s,transform .12s}.btn:hover{border-color:var(--accent)}.btn:active{transform:scale(.98)}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn.danger{color:var(--danger)}.btn.small{padding:7px 10px;font-size:12px}.menu-toggle{display:none}.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);min-width:0}.stat-label{color:var(--muted);font-size:12px}.stat-value{font:700 28px Outfit;margin:8px 0 3px}.stat-note{color:var(--muted);font-size:11px}.two{grid-template-columns:1.2fr 1fr}.three{grid-template-columns:repeat(3,1fr)}h2{font:650 20px Outfit;margin:0 0 14px}h3{font:600 15px Outfit;margin:0 0 12px}.section{display:none}.section.active{display:block}.muted{color:var(--muted)}.progress{height:8px;background:var(--card2);border-radius:99px;overflow:hidden}.progress>span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .2s ease}.subject-row{margin:15px 0}.subject-row header{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:13px}.activity{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:15px 0}.activity label{display:flex;gap:7px;align-items:center;background:var(--card2);padding:9px;border-radius:9px;font-size:12px}.activity input{accent-color:var(--accent);width:16px;height:16px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-size:12px;color:var(--muted)}input,select,textarea{background:var(--bg);border:1px solid var(--line);color:var(--text);padding:10px 11px;border-radius:9px;min-width:0}input[type=checkbox]{accent-color:var(--accent)}textarea{min-height:75px;resize:vertical}.toolbar input,.toolbar select{flex:1;min-width:150px}.chapter-list{display:grid;gap:10px}.chapter{border:1px solid var(--line);border-radius:13px;background:var(--card);overflow:hidden;transition:border-color .15s}.chapter:hover{border-color:var(--accent)}.chapter-head{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer}.chapter-num{width:32px;height:32px;display:grid;place-items:center;background:var(--card2);border-radius:9px;color:var(--muted);font-weight:700;flex-shrink:0}.chapter-title{flex:1;min-width:0}.chapter-title strong{display:block;font-size:13px}.chapter-title small{color:var(--muted)}.status{font-size:11px;padding:5px 8px;border-radius:99px;background:var(--card2);white-space:nowrap}.status.done{color:var(--good)}.status.progressing{color:var(--warn)}.chapter-body{padding:0 16px 16px;border-top:1px solid var(--line);display:none}.chapter.open .chapter-body{display:block}.chapter-body .activity{grid-template-columns:repeat(4,1fr)}.chapter-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.inline-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.task{display:flex;align-items:center;gap:10px;padding:12px;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task.done .task-name{text-decoration:line-through;color:var(--muted)}.task-name{flex:1}.pill{font-size:10px;color:var(--muted);background:var(--card2);padding:5px 8px;border-radius:20px;white-space:nowrap}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:13px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.form-grid .full{grid-column:1/-1}.timer{font:700 clamp(54px,10vw,86px) Outfit;text-align:center;letter-spacing:2px;margin:22px 0}.timer-ring{width:min(310px,70vw);aspect-ratio:1;border-radius:50%;border:9px solid var(--card2);display:grid;place-items:center;margin:10px auto 20px;position:relative}.timer-ring:before{content:"";position:absolute;inset:-9px;border-radius:50%;border:9px solid var(--accent);clip-path:inset(0 0 0 0);opacity:.9}.timer-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:11px;border-bottom:1px solid var(--line);font-size:12px}.table th{color:var(--muted);font-weight:600}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{min-height:78px;background:var(--card2);border-radius:9px;padding:8px;font-size:12px}.day.muted-day{opacity:.35}.day.today{outline:2px solid var(--accent)}.day .dot{width:7px;height:7px;background:var(--good);border-radius:50%;margin-top:8px}.toast{position:fixed;bottom:22px;right:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);padding:13px 17px;border-radius:12px;z-index:60;display:none}.toast.show{display:block}.footer-note{font-size:11px;color:var(--muted);margin-top:18px}.bar-chart{display:flex;align-items:end;gap:9px;height:150px;padding-top:15px}.bar{flex:1;background:linear-gradient(var(--accent2),var(--accent));border-radius:7px 7px 2px 2px;min-height:2px;position:relative}.bar small{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:10px}.mobile-overlay{display:none}.chapter-detail-overlay{display:none;position:fixed;inset:0;z-index:40;background:var(--bg);overflow:auto;padding:24px clamp(16px,4vw,56px) 60px}.chapter-detail-overlay.show{display:block}.chapter-detail-inner{max-width:1100px;margin:0 auto}.detail-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:28px}.detail-heading{margin-bottom:20px}.detail-heading h1{font:750 clamp(27px,4vw,42px) Outfit;margin:8px 0 18px}.detail-card{margin:14px 0}.detail-activities{grid-template-columns:repeat(2,minmax(0,1fr));margin:18px 0}.checklist-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}.checklist-add-bar{display:flex;gap:10px;margin:14px 0}.checklist-add-bar input{flex:1;min-width:180px}.custom-checklist{display:grid;gap:8px;margin-top:12px}.custom-checklist-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:var(--card2);transition:transform .14s ease,border-color .14s ease}.custom-checklist-item:hover{border-color:var(--accent)}.custom-checklist-item.done .custom-checklist-label{text-decoration:line-through;color:var(--muted)}.custom-checklist-item input[type=checkbox]{width:17px;height:17px;flex-shrink:0}.custom-checklist-label{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:500}.checklist-actions{display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}@media(max-width:600px){.detail-activities{grid-template-columns:1fr}.detail-top{margin-bottom:18px}.chapter-detail-overlay{padding:16px 12px 40px}.checklist-add-bar{flex-direction:column}.custom-checklist-item{flex-wrap:wrap}.checklist-actions{width:100%;justify-content:flex-end}}
+.session-section h3{margin:0}.session-list{margin-top:10px}.files-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.files-heading h2{margin-bottom:5px}.file-pick{cursor:pointer;display:inline-flex;align-items:center}.chapter-files-list{margin-top:14px}.file-item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.file-item:last-child{border:0}.file-icon{font-size:22px}.file-name{flex:1;min-width:0;overflow-wrap:anywhere}.file-name b,.file-name small{display:block}.file-name small{color:var(--muted);font-size:11px;margin-top:3px}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:760px){.app{display:block}.sidebar{position:fixed;z-index:20;left:-280px;width:255px;transition:left .2s}.sidebar.open{left:0}.mobile-overlay.show{display:block;position:fixed;inset:0;background:#0008;z-index:19}.menu-toggle{display:inline-block}.main{padding:18px 14px 45px}.topbar{align-items:flex-start}.top-actions{flex-wrap:wrap;justify-content:flex-end}.top-actions .date-text{display:none}.activity,.chapter-body .activity{grid-template-columns:repeat(2,1fr)}.chapter-meta{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.day{min-height:62px;padding:5px;font-size:10px}}
+
+.theme-settings{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}.theme-settings-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.theme-settings-head h3{margin:0 0 5px}.theme-settings-head p{margin:0;font-size:12px}.theme-picker{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:15px}.theme-choice{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:8px;text-align:left;min-width:0}.theme-choice[aria-pressed="true"]{border:2px solid var(--accent);padding:7px;box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 15%,transparent)}.theme-swatch{height:34px;border-radius:7px;margin-bottom:7px;display:flex;overflow:hidden;border:1px solid #0001}.theme-swatch i{display:block;flex:1}.theme-choice strong{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.theme-choice small{font-size:9px;color:var(--muted)}@media(max-width:700px){.theme-picker{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:420px){.theme-picker{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* TIGER EDITION — cinematic backdrop and gold/orange brand treatment */
+.app{position:relative;z-index:1}
+.sidebar{background:rgba(8,10,14,.91);backdrop-filter:blur(16px);border-right-color:rgba(255,153,51,.22)}
+.brand{background:linear-gradient(180deg,#fff4c2 0%,#ffbf40 42%,#ff6900 78%,#a52a00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(255,106,0,.42));letter-spacing:1px}
+.brand span{color:transparent!important;background:linear-gradient(180deg,#fff4c2,#ff9b24,#b83b00);-webkit-background-clip:text;background-clip:text}
+.tag{color:#e8b77a}
+.profile{background:rgba(24,28,35,.88);border-color:rgba(255,153,51,.2)}
+.card,.chapter{backdrop-filter:blur(10px)}
+.topbar h1{background:linear-gradient(180deg,#fff4c2,#ffc04d 55%,#ed7415);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 4px 18px rgba(0,0,0,.25)}
+.btn.primary{background:linear-gradient(135deg,#f59e0b,#d6530b);border-color:#f59e0b}
+.nav button.active{box-shadow:inset 3px 0 #ff8a1c}
+@media(max-width:760px){.sidebar{background:rgba(8,10,14,.97)}}
+
+.auth-gate{min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(135deg,#130b06,#302014 55%,#130b06);color:#fff4df;font-family:Inter,Arial,sans-serif}.auth-card{width:min(440px,100%);padding:34px;background:rgba(24,20,17,.96);border:1px solid rgba(255,170,70,.28);border-radius:22px;box-shadow:0 24px 70px #0008}.auth-brand{font:800 23px Outfit,Arial;color:#ffbd55;letter-spacing:1px}.auth-kicker{font-size:9px;letter-spacing:2px;color:#c9a77e;margin:7px 0 30px}.auth-card h1{font:700 30px Outfit;margin:0 0 8px}.auth-sub{font-size:13px;color:#c8b8a7;line-height:1.6;margin:0 0 24px}.auth-label{display:block;font-size:12px;color:#e4c9a8;margin:14px 0 7px}.auth-card input{width:100%;box-sizing:border-box;background:#211a14;border:1px solid #59402a;color:#fff4df;padding:13px;border-radius:10px}.auth-submit{width:100%;margin-top:22px;padding:13px}.auth-error{min-height:20px;color:#ff9b9b;font-size:12px;line-height:1.5}.auth-switch{text-align:center;font-size:12px;color:#c8b8a7}.auth-switch button{border:0;background:none;color:#ffbd55;font-weight:700;cursor:pointer;font:inherit}.account-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}.account-email{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+
+</style>
+</head>
+<body>
+<div id="authGate" class="auth-gate" style="display:none">
+  <div class="auth-card">
+    <div class="auth-brand">UZAIR’S LEGACY</div>
+    <p class="auth-kicker">YOUR PERSONAL ACADEMIC WORKSPACE</p>
+    <h1 id="authHeading">Welcome back</h1>
+    <p class="auth-sub" id="authSub">Log in to access your study progress from any device.</p>
+    <form id="authForm">
+      <label class="auth-label" for="authEmail">Email address</label>
+      <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label class="auth-label" for="authPassword">Password</label>
+      <input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required>
+      <button class="btn primary auth-submit" id="authSubmit" type="submit">Log in</button>
+    </form>
+    <p class="auth-error" id="authMessage" role="status"></p>
+    <p class="auth-switch" id="authSwitch">New here? <button type="button" id="authToggle">Create an account</button></p>
+  </div>
+</div>
+<div class="app" id="mainApp" style="display:none">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">UZAIR’S <span style="color:var(--accent)">LEGACY</span></div>
+  <div class="tag">A PERSONAL ACADEMIC WORKSPACE</div>
+  <div class="profile"><strong>Uzair Mustafa Sayyd</strong><small>Personal Study Workspace</small></div>
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav" id="nav">
+    <button class="active" data-page="dashboard">◈ Dashboard</button>
+    <button data-page="syllabus">▤ My Syllabus</button>
+    <button data-page="extras">＋ My Extra Chapters</button>
+    <button data-page="analytics">⌁ Analytics</button>
+    <button data-page="settings">⚙ Settings & Backup</button>
+  </nav>
+  <div class="footer-note">61 Chapters. Unlimited Goals.</div>
+</aside>
+<div class="mobile-overlay" id="overlay"></div>
+<main class="main">
+<header class="topbar">
+ <div><div class="eyebrow" id="todayLabel"></div><h1 id="pageTitle">Welcome back, Uzair!</h1><div class="muted" id="pageSubtitle">Every chapter completed brings you one step closer to your goals.</div></div>
+ <div class="top-actions"><span class="date-text muted" id="dateText"></span><button class="btn" id="themeBtn" title="Switch theme">☼ Theme</button><button class="btn menu-toggle" id="menuBtn">☰</button></div>
+</header>
+
+<section class="section active" id="page-dashboard">
+ <div class="grid stats" id="stats"></div>
+ <div class="grid two">
+  <div class="card"><h2>Overall Progress</h2><div class="stat-value" id="overallPct">0%</div><div class="progress"><span id="overallBar" style="width:0%"></span></div><div class="footer-note">Based on each chapter's checklist items.</div><div id="subjectProgress"></div></div>
+  <div class="card"><h2>Chapter overview</h2><div id="todaySummary" class="muted">Your chapter completion overview.</div><div style="margin-top:16px" class="inline-actions"><button class="btn primary" data-go="syllabus">Open my syllabus</button><button class="btn" data-go="extras">Add extra chapter</button></div><div class="footer-note" id="streakText"></div></div>
+ </div>
+ <div class="grid two" style="margin-top:16px">
+  <div class="card"><h2>Recent activity</h2><div id="recentActivity" class="muted">Your study activity will appear here.</div></div>
+  <div class="card"><h2>Study progress</h2><div id="focusSummary" class="muted">Track your learning directly through chapter checklists.</div></div>
+ </div>
+</section>
+
+<section class="section" id="page-syllabus">
+ <div class="toolbar"><input id="chapterSearch" placeholder="Search chapters, subjects or boards…"><select id="chapterFilter"><option value="all">All chapters</option><option value="not">Not started</option><option value="progress">In progress</option><option value="done">Completed</option><option value="mind">Pending mind map</option><option value="notes">Pending notes</option><option value="revision">Pending revision</option><option value="question">Pending question practice</option><option value="formula">Pending formula sheet</option><option value="exercise">Pending exercise</option></select><select id="chapterSort"><option value="original">Original order</option><option value="az">Name A–Z</option><option value="progress">Progress: high to low</option></select></div>
+ <div id="syllabusList" class="chapter-list"></div>
+</section>
+
+<section class="section" id="page-extras">
+ <div class="card"><h2>Add an extra chapter</h2><form id="extraForm" class="form-grid">
+  <div class="field"><label>Chapter name *</label><input name="name" required maxlength="120" placeholder="e.g. Human Physiology"></div>
+  <div class="field"><label>Subject name *</label><input name="subject" required maxlength="80" placeholder="e.g. Biology"></div>
+  <div class="field"><label>Board / Category</label><select name="board"><option>Maharashtra Board</option><option>NCERT / CBSE</option><option>Homi Bhabha Balvaidnyanik</option><option>Olympiad</option><option>Competitive Exam</option><option>Other</option></select></div>
+  <div class="field"><label>Priority</label><select name="priority"><option>Medium</option><option>High</option><option>Low</option></select></div>
+  <div class="field"><label>Target completion date</label><input name="target" type="date"></div>
+  <div class="field full"><label>Description (optional)</label><textarea name="description" placeholder="Add a short note…"></textarea></div>
+  <div class="full"><button class="btn primary">＋ Add chapter</button></div>
+ </form></div>
+ <div class="card" style="margin-top:16px"><h2>Your extra chapters <span class="muted" id="extraCount"></span></h2><div id="extraList" class="chapter-list"></div></div>
+</section>
+
+
+
+
+
+
+<section class="section" id="page-analytics">
+ <div class="grid stats" id="analyticsStats"></div><div class="card"><h2>Subject progress</h2><div id="analyticsSubjects"></div></div><div class="card" style="margin-top:16px"><h2>Activity completion across chapters</h2><div id="activityAnalytics"></div></div>
+</section>
+
+<section class="section" id="page-settings">
+ <div class="card"><h2>Personal settings</h2><div class="form-grid"><div class="field"><label>Website name</label><input value="UZAIR’S LEGACY" disabled></div><div class="field"><label>Profile name</label><input value="Uzair Mustafa Sayyd" disabled></div></div><div class="theme-settings"><div class="theme-settings-head"><div><h3>Appearance & themes</h3><p class="muted">Choose from 20 light themes and 5 dark themes. New visitors see a light theme first.</p></div><span class="pill" id="themeCount">25 themes</span></div><div id="themePicker" class="theme-picker"></div></div><div class="inline-actions" style="margin-top:18px"><button class="btn" id="exportBtn">↓ Export backup</button><label class="btn" for="importFile">↑ Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden><button class="btn danger" id="resetBtn">Reset all data</button><button class="btn" id="logoutBtn" type="button" onclick="logoutAccount()">Log out</button></div><p class="footer-note">Sign in to sync your tracker securely. Your study progress is saved to your Supabase account and can be accessed on another device using the same email and password.</p></div>
+</section>
+</main></div>
+<div class="chapter-detail-overlay" id="chapterDetail"><div class="chapter-detail-inner"></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ACTS=['Lecture','Mind Map','Notes','Revision','Question Practice','Formula Sheet','Exercise'];
+const syllabus=[
+{subject:'Maharashtra Board Science',board:'Maharashtra Board',part:'Science and Technology',chapters:['Laws of Motion','Work and Energy','Current Electricity','Measurement of Matter','Acids, Bases and Salts','Classification of Plants','Energy Flow in an Ecosystem','Useful and Harmful Microbes','Environmental Management','Information Communication Technology (ICT)','Reflection of Light','Study of Sound','Carbon: An Important Element','Substances in Common Use','Life Processes in Living Organisms','Heredity and Variation','Introduction to Biotechnology','Observing Space: Telescopes']},
+{subject:'Maharashtra Board Mathematics',board:'Maharashtra Board',part:'Mathematics Part 1 — Algebra',chapters:['Sets','Real Numbers','Polynomials','Ratio and Proportion','Linear Equations in Two Variables','Financial Planning','Statistics']},
+{subject:'Maharashtra Board Mathematics',board:'Maharashtra Board',part:'Mathematics Part 2 — Geometry',chapters:['Basic Concepts in Geometry','Parallel Lines','Triangles','Constructions of Triangles','Quadrilaterals','Circle','Co-ordinate Geometry','Trigonometry','Surface Area and Volume']},
+{subject:'NCERT Exploration Science',board:'NCERT / CBSE',part:'Science — Exploration',chapters:['Exploration: Entering the World of Secondary Science','Cell: The Building Block of Life','Tissues in Action','Describing Motion Around Us','Exploring Mixtures and Their Separation','How Forces Affect Motion','Work, Energy, and Simple Machines','Journey Inside the Atom','Atomic Foundations of Matter','Sound Waves: Characteristics and Applications','Reproduction: How Life Continues','Patterns in Life: Diversity and Classification','Earth as a System: Energy, Matter, and Life']},
+{subject:'NCERT Ganita Manjari Mathematics',board:'NCERT / CBSE',part:'Ganita Manjari Part 1',chapters:['Orienting Yourself: The Use of Coordinates','Introduction to Linear Polynomials','The World of Numbers','Exploring Algebraic Identities','I’m Up and Down, and Round and Round','Measuring Space: Perimeter and Area','The Mathematics of Maybe: Introduction to Probability','Predicting What Comes Next: Exploring Sequences and Progressions']},
+{subject:'NCERT Ganita Manjari Mathematics',board:'NCERT / CBSE',part:'Ganita Manjari Part 2',chapters:['Propositions and Their Converses','How Quantities Combine: Understanding Data','The World of Algorithms','Quadrilaterals','Two Variables, One Line','Math of Space: Surface Area and Volume']}
+];
+const makeUid=()=>crypto.randomUUID?crypto.randomUUID():'id-'+Date.now()+'-'+Math.random().toString(36).slice(2,9);
+const makeChapter=(name,subject,board,part,index,custom=false)=>({
+ id:(custom?'x':'p')+'-'+(custom?makeUid():index),
+ name,subject,board,part,index,custom,
+ checklist:custom?[]:ACTS.map(title=>({id:makeUid(),title,done:false})),
+ understanding:0,revisionSessions:[],questionSessions:[],created:Date.now(),updated:Date.now()
+});
+const original=[];let ix=0;syllabus.forEach(group=>group.chapters.forEach(name=>original.push(makeChapter(name,group.subject,group.board,group.part,++ix))));
+const KEY='uzairtracker-v1';
+// Paste your Supabase Publishable key below. Never use a secret/service_role key here.
+const SUPABASE_URL='https://qdqdgkgfisgtlngmbvgv.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_xG8Yopv1Ks5EJzYOaQfdtg_Eo8iog71';
+let supabaseClient=null, cloudUserId=null, cloudReady=false, cloudSaveTimer=null;
+let state=load();
+function normalizeChapter(saved, base){
+ const c={...base,...(saved||{})};
+ const isCustom=!!(base?base.custom:c.custom);
+ if(Array.isArray(saved&&saved.checklist)){
+  c.checklist=saved.checklist.map((item,idx)=>({
+   id:item&&item.id?String(item.id):makeUid()+'-'+idx,
+   title:String(item&&item.title!=null?item.title:'Untitled item'),
+   done:!!(item&&item.done)
+  }));
+ }else if(!isCustom){
+  const old=Array.isArray(saved&&saved.activities)?saved.activities:[];
+  let mapped;
+  if(old.length===8)mapped=[!!old[0],!!old[2],!!old[3],!!(old[5]||old[6]||old[7]),false,false,false];
+  else mapped=Array.from({length:7},(_,i)=>!!old[i]);
+  c.checklist=ACTS.map((title,i)=>({id:makeUid()+'-'+i,title,done:mapped[i]}));
+ }else{
+  c.checklist=[];
+ }
+ delete c.activities;
+ c.revisionSessions=Array.isArray(c.revisionSessions)?c.revisionSessions:[];
+ c.questionSessions=Array.isArray(c.questionSessions)?c.questionSessions:[];
+ delete c.revisions; delete c.hardAttempted; delete c.hardSolved; delete c.hardRetry;
+ return c;
+}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.version===1){const saved=x.chapters||[];return {...x,chapters:[...original.map(o=>normalizeChapter(saved.find(c=>c.id===o.id),o)),...saved.filter(c=>c.custom).map(c=>normalizeChapter(c,c))]};}}catch(e){}return {version:1,chapters:original,tasks:[],tests:[],sessions:[],theme:'sunrise',prefs:{defaultTimer:25,dailyGoal:120},activity:[]};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast('Could not save: browser storage may be full.');return;}if(cloudReady){clearTimeout(cloudSaveTimer);cloudSaveTimer=setTimeout(syncStateToCloud,900);}}
+async function syncStateToCloud(){if(!supabaseClient||!cloudUserId||!cloudReady)return;const snapshot=JSON.parse(JSON.stringify(state));const {error}=await supabaseClient.from('study_tracker_data').upsert({user_id:cloudUserId,tracker_data:snapshot,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(error){console.error('Cloud sync failed:',error);toast('Cloud backup failed. Local save is still active.');}}
+async function loadAccountData(){
+ const {data,error}=await supabaseClient.from('study_tracker_data').select('tracker_data').eq('user_id',cloudUserId).maybeSingle();
+ if(error)throw error;
+ if(data&&data.tracker_data&&data.tracker_data.version===1){const saved=data.tracker_data;state={...saved,chapters:[...original.map(o=>normalizeChapter((saved.chapters||[]).find(c=>c.id===o.id),o)),...(saved.chapters||[]).filter(c=>c.custom).map(c=>normalizeChapter(c,c))]};localStorage.setItem(KEY,JSON.stringify(state));applyTheme();renderDashboard();if($('#page-settings').classList.contains('active'))renderThemePicker();}
+ else {const {error:insertError}=await supabaseClient.from('study_tracker_data').upsert({user_id:cloudUserId,tracker_data:state,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(insertError)throw insertError;}
+ cloudReady=true;
+}
+function showAuth(message=''){cloudReady=false;$('#mainApp').style.display='none';$('#authGate').style.display='grid';$('#authMessage').textContent=message;}
+let authMode='login';
+function setAuthMode(mode){authMode=mode;$('#authHeading').textContent=mode==='login'?'Welcome back':'Create your account';$('#authSub').textContent=mode==='login'?'Log in to access your study progress from any device.':'Sign up once to securely sync your study progress across devices.';$('#authSubmit').textContent=mode==='login'?'Log in':'Create account';$('#authPassword').autocomplete=mode==='login'?'current-password':'new-password';$('#authSwitch').innerHTML=mode==='login'?'New here? <button type="button" id="authToggle">Create an account</button>':'Already have an account? <button type="button" id="authToggle">Log in</button>';$('#authToggle').onclick=()=>setAuthMode(mode==='login'?'signup':'login');$('#authMessage').textContent='';}
+async function finishAuth(session){try{cloudUserId=session.user.id;$('#authMessage').textContent='Loading your saved study progress…';await loadAccountData();$('#authGate').style.display='none';$('#mainApp').style.display='grid';toast('Account connected. Cloud sync is active.');}catch(error){console.error(error);showAuth('Could not load cloud data: '+(error.message||'Please try again.'));}}
+$('#authForm').onsubmit=async e=>{e.preventDefault();const email=$('#authEmail').value.trim(),password=$('#authPassword').value;$('#authSubmit').disabled=true;$('#authMessage').textContent=authMode==='login'?'Logging in…':'Creating your account…';try{const result=authMode==='login'?await supabaseClient.auth.signInWithPassword({email,password}):await supabaseClient.auth.signUp({email,password});if(result.error)throw result.error;if(authMode==='signup'&&!result.data.session){$('#authMessage').textContent='Account created. Check your email to confirm it, then return here and log in.';}else if(result.data.session){await finishAuth(result.data.session);}}catch(error){$('#authMessage').textContent=error.message||'Authentication failed. Please try again.';}finally{$('#authSubmit').disabled=false;}};
+async function initCloudSync(){try{if(!window.supabase||SUPABASE_PUBLISHABLE_KEY==='sb_publishable_xG8Yopv1Ks5EJzYOaQfdtg_Eo8iog71'){showAuth('Add your Supabase Publishable key in the HTML file first.');return;}supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;if(data.session){if(data.session.user.is_anonymous){await supabaseClient.auth.signOut();showAuth();return;}await finishAuth(data.session);}else showAuth();supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){cloudReady=false;showAuth();}});}catch(error){console.error('Supabase auth error:',error);showAuth('Connection problem: '+(error.message||'Check your Supabase settings.'));}}
+async function logoutAccount(){if(!confirm('Log out of your account on this browser? Your cloud data will remain saved.'))return;await supabaseClient.auth.signOut();}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2500)}
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const chkList=c=>Array.isArray(c.checklist)?c.checklist:[];
+const chkDone=c=>chkList(c).filter(x=>x.done).length;
+const pct=c=>{const list=chkList(c);return list.length?Math.round(chkDone(c)/list.length*100):0};
+const status=c=>{const list=chkList(c);if(!list.length)return 'Not Started';const p=pct(c);return p===100?'Completed':p===0?'Not Started':'In Progress'};
+const hasAct=(c,name)=>chkList(c).some(x=>String(x.title||'').trim().toLowerCase()===name.toLowerCase()&&x.done);
+const all=()=>state.chapters;
+const completed=arr=>arr.filter(c=>chkList(c).length>0&&pct(c)===100).length;
+function recordActivity(){const d=today();if(!state.activity.includes(d))state.activity.push(d);save()}
+function streak(){let set=new Set(state.activity),n=0,d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);while(set.has(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`)){n++;d.setDate(d.getDate()-1)}return n}
+function longestStreak(){let dates=[...new Set(state.activity)].sort(),best=0,cur=0,last=null;dates.forEach(s=>{let d=new Date(s+'T12:00:00');if(last&&(d-last)/86400000===1)cur++;else cur=1;best=Math.max(best,cur);last=d});return best}
+function focusMinutes(){return state.sessions.reduce((a,s)=>a+s.minutes,0)}
+function page(name){$$('.section').forEach(x=>x.classList.toggle('active',x.id==='page-'+name));$$('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===name));const titles={dashboard:['Welcome back, Uzair!','Every chapter completed brings you one step closer to your goals.'],syllabus:['My Syllabus','Click any chapter to open its complete study page.'],extras:['My Extra Chapters','Create and manage your own chapters.'],analytics:['Analytics','Insights based only on your saved data.'],settings:['Settings & Backup','Manage preferences and protect your data.']};$('#pageTitle').textContent=titles[name][0];$('#pageSubtitle').textContent=titles[name][1];$('#sidebar').classList.remove('open');$('#overlay').classList.remove('show');renderPage(name)}
+function renderPage(p){if(p==='dashboard')renderDashboard();if(p==='syllabus')renderSyllabus();if(p==='extras')renderExtras();if(p==='analytics')renderAnalytics();if(p==='settings')renderPrefs()}
+function stat(label,value,note=''){return `<div class="card"><div class="stat-label">${label}</div><div class="stat-value">${value}</div><div class="stat-note">${note}</div></div>`}
+function renderDashboard(){
+ let chapters=all().filter(c=>!c.custom),extra=all().filter(c=>c.custom);
+ let avg=Math.round(all().reduce((a,c)=>a+pct(c),0)/(all().length||1));
+ $('#stats').innerHTML=[stat('Original chapters','61','Fixed predefined syllabus'),stat('Extra chapters',extra.length,'Created by you'),stat('Total chapters',61+extra.length,'Original + extra'),stat('Completed chapters',completed(all()),'All checklist items done'),stat('Overall progress',avg+'%','Across all chapters'),stat('In progress',all().filter(c=>pct(c)>0&&pct(c)<100).length,'Chapters being studied'),stat('Not started',all().filter(c=>pct(c)===0).length,'Chapters remaining')].join('');
+ $('#overallPct').textContent=avg+'%';$('#overallBar').style.width=avg+'%';
+ let groups=[...new Set(chapters.map(c=>c.part))];
+ $('#subjectProgress').innerHTML=groups.map(g=>{let a=chapters.filter(c=>c.part===g),v=Math.round(a.reduce((sum,c)=>sum+pct(c),0)/(a.length||1));return `<div class="subject-row"><header><span>${esc(g)}</span><b>${v}%</b></header><div class="progress"><span style="width:${v}%"></span></div></div>`}).join('');
+ $('#todaySummary').innerHTML=`<b>${completed(all())} of ${all().length}</b> chapters completed.`;
+ $('#streakText').textContent='Your progress is calculated from chapter checklist completion.';
+ let recent=all().filter(c=>pct(c)>0).sort((a,b)=>(b.updated||0)-(a.updated||0)).slice(0,5);
+ $('#recentActivity').innerHTML=recent.length?recent.map(c=>`<div class="task"><span class="task-name">${esc(c.name)}</span><span class="pill">${pct(c)}% complete</span></div>`).join(''):'Your chapter activity will appear here.';
+ $('#focusSummary').textContent='Track your learning directly through chapter checklists.';
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function chapterHTML(c){
+ let p=pct(c),st=status(c),list=chkList(c),done=chkDone(c);
+ return `<article class="chapter" data-id="${c.id}">
+ <div class="chapter-head" data-open="${c.id}" role="button" tabindex="0" aria-label="Open ${esc(c.name)}">
+  <div class="chapter-num">${c.custom?'＋':c.index}</div>
+  <div class="chapter-title"><strong>${esc(c.name)}</strong><small>${esc(c.subject)} · ${esc(c.part||c.board)}</small></div>
+  <span class="pill">${done}/${list.length} items</span>
+  <span class="status ${st==='Completed'?'done':st==='In Progress'?'progressing':''}">${st}</span><b>${p}%</b><span aria-hidden="true">›</span>
+ </div></article>`;
+}
+function checklistMarkup(c){
+ const list=chkList(c),done=chkDone(c),p=pct(c);
+ return `<div class="checklist-header">
+  <div><h2>Chapter Checklist</h2><p class="muted" id="detailChecklistNote">${list.length?`${done} of ${list.length} items completed (${p}%). Add, edit, delete, reorder, or check items anytime.`:'No checklist items yet (0% progress). Add checklist items manually below.'}</p></div>
+  <span class="pill" id="detailCount">${done} / ${list.length} completed</span>
+ </div>
+ <div class="checklist-add-bar">
+  <input id="newChecklistInput" type="text" maxlength="160" placeholder="Enter a checklist item (e.g. Watch Lectures, Solve Examples)…">
+  <button class="btn primary" type="button" id="addChecklistBtn">Add Checklist Item</button>
+ </div>
+ <div class="custom-checklist" id="chapterChecklistList">${list.length?list.map((item,idx)=>`<div class="custom-checklist-item ${item.done?'done':''}" data-chk-id="${esc(item.id)}">
+  <input type="checkbox" data-chk-toggle="${esc(item.id)}" ${item.done?'checked':''} aria-label="Toggle ${esc(item.title)}">
+  <span class="custom-checklist-label">${esc(item.title)}</span>
+  <div class="checklist-actions">
+   <button class="btn small" type="button" data-chk-up="${esc(item.id)}" ${idx===0?'disabled':''} title="Move up" aria-label="Move ${esc(item.title)} up">↑</button>
+   <button class="btn small" type="button" data-chk-down="${esc(item.id)}" ${idx===list.length-1?'disabled':''} title="Move down" aria-label="Move ${esc(item.title)} down">↓</button>
+   <button class="btn small" type="button" data-chk-edit="${esc(item.id)}">Edit</button>
+   <button class="btn small danger" type="button" data-chk-del="${esc(item.id)}">Delete</button>
+  </div>
+ </div>`).join(''):'<div class="empty">No checklist items yet. Click “Add Checklist Item” to create one.</div>'}</div>`;
+}
+function openChapterDetail(id){
+ const c=all().find(x=>x.id===id); if(!c)return;
+ c.checklist=chkList(c);
+ const p=pct(c);
+ $('#chapterDetail').querySelector('.chapter-detail-inner').innerHTML=`<div class="detail-top"><button class="btn" id="detailBack">← Back to chapters</button><span class="pill">${esc(c.subject)}</span>${c.custom?'<span class="pill">Extra Chapter</span>':'<span class="pill">Syllabus Chapter</span>'}</div>
+ <div class="detail-heading"><div class="eyebrow">${esc(c.part||c.board)}</div><h1>${esc(c.name)}</h1><div class="subject-row"><header><span>Chapter progress</span><b id="detailPct">${p}%</b></header><div class="progress"><span id="detailProgress" style="width:${p}%"></span></div></div></div>
+ <div class="card detail-card" id="detailChecklistCard">${checklistMarkup(c)}
+  <div class="chapter-meta"><div class="field"><label>Understanding: <b id="understandingLabel">${c.understanding}%</b></label><input type="range" min="0" max="100" step="5" id="detailUnderstanding" value="${c.understanding}"></div></div>
+ </div>
+ ${c.custom?`<div class="inline-actions"><button class="btn" id="detailEdit">Edit chapter details</button><button class="btn danger" id="detailDelete">Delete chapter</button></div>`:''}`;
+ $('#chapterDetail').classList.add('show');
+ $('#detailBack').onclick=()=>{$('#chapterDetail').classList.remove('show');renderSyllabus();renderExtras();renderDashboard()};
+
+ const refreshChecklistUI=(focusInput=false)=>{
+  const card=$('#detailChecklistCard');
+  if(!card)return;
+  const meta=$('#detailChecklistCard .chapter-meta');
+  const metaHtml=meta?meta.outerHTML:'';
+  card.innerHTML=checklistMarkup(c)+metaHtml;
+  const v=pct(c),list=chkList(c),done=chkDone(c);
+  $('#detailPct').textContent=v+'%';
+  $('#detailProgress').style.width=v+'%';
+  $('#detailUnderstanding').value=c.understanding;
+  $('#detailUnderstanding').oninput=e=>{c.understanding=+e.target.value;$('#understandingLabel').textContent=c.understanding+'%';c.updated=Date.now();save()};
+  bindChecklistEvents(focusInput);
+  renderDashboard();renderSyllabus();renderExtras();
+ };
+ const addChecklistItem=()=>{
+  const input=$('#newChecklistInput');
+  if(!input)return;
+  const title=input.value.trim();
+  if(!title){toast('Enter a checklist item name first.');input.focus();return;}
+  c.checklist.push({id:makeUid(),title,done:false});
+  c.updated=Date.now();
+  save();
+  toast('Checklist item added.');
+  refreshChecklistUI(true);
+ };
+ const bindChecklistEvents=(focusInput=false)=>{
+  const input=$('#newChecklistInput'),addBtn=$('#addChecklistBtn');
+  if(addBtn)addBtn.onclick=addChecklistItem;
+  if(input){
+   input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addChecklistItem();}};
+   if(focusInput)input.focus();
+  }
+  $('#chapterChecklistList').querySelectorAll('[data-chk-toggle]').forEach(el=>{
+   el.onchange=()=>{
+    const item=c.checklist.find(x=>x.id===el.dataset.chkToggle);
+    if(!item)return;
+    item.done=el.checked;
+    c.updated=Date.now();
+    if(el.checked)recordActivity();
+    else save();
+    refreshChecklistUI(false);
+   };
+  });
+  $('#chapterChecklistList').querySelectorAll('[data-chk-edit]').forEach(el=>{
+   el.onclick=()=>{
+    const item=c.checklist.find(x=>x.id===el.dataset.chkEdit);
+    if(!item)return;
+    const next=prompt('Edit checklist item name:',item.title);
+    if(next===null)return;
+    const trimmed=next.trim();
+    if(!trimmed){toast('Checklist item name cannot be empty.');return;}
+    item.title=trimmed;
+    c.updated=Date.now();
+    save();
+    toast('Checklist item updated.');
+    refreshChecklistUI(false);
+   };
+  });
+  $('#chapterChecklistList').querySelectorAll('[data-chk-del]').forEach(el=>{
+   el.onclick=()=>{
+    if(!confirm('Delete this checklist item?'))return;
+    c.checklist=c.checklist.filter(x=>x.id!==el.dataset.chkDel);
+    c.updated=Date.now();
+    save();
+    toast('Checklist item deleted.');
+    refreshChecklistUI(false);
+   };
+  });
+  $('#chapterChecklistList').querySelectorAll('[data-chk-up]').forEach(el=>{
+   el.onclick=()=>{
+    const idx=c.checklist.findIndex(x=>x.id===el.dataset.chkUp);
+    if(idx<=0)return;
+    const [moved]=c.checklist.splice(idx,1);
+    c.checklist.splice(idx-1,0,moved);
+    c.updated=Date.now();
+    save();
+    refreshChecklistUI(false);
+   };
+  });
+  $('#chapterChecklistList').querySelectorAll('[data-chk-down]').forEach(el=>{
+   el.onclick=()=>{
+    const idx=c.checklist.findIndex(x=>x.id===el.dataset.chkDown);
+    if(idx<0||idx>=c.checklist.length-1)return;
+    const [moved]=c.checklist.splice(idx,1);
+    c.checklist.splice(idx+1,0,moved);
+    c.updated=Date.now();
+    save();
+    refreshChecklistUI(false);
+   };
+  });
+ };
+ bindChecklistEvents(false);
+
+ $('#detailUnderstanding').oninput=e=>{c.understanding=+e.target.value;$('#understandingLabel').textContent=c.understanding+'%';c.updated=Date.now();save()};
+ if(c.custom){
+  $('#detailEdit').onclick=()=>{let name=prompt('Chapter name',c.name);if(name===null)return;let subject=prompt('Subject name',c.subject);if(subject===null)return;c.name=name.trim()||c.name;c.subject=subject.trim()||c.subject;save();openChapterDetail(id);renderExtras()};
+  $('#detailDelete').onclick=()=>{if(confirm('Delete this extra chapter and its tracking data?')){state.chapters=state.chapters.filter(x=>x.id!==id);save();$('#chapterDetail').classList.remove('show');renderExtras();renderDashboard()}};
+ }
+}
+function bindChapterList(container){
+ container.querySelectorAll('[data-open]').forEach(el=>{
+  const open=()=>openChapterDetail(el.dataset.open);
+  el.onclick=open;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}};
+ });
+}
+function renderSyllabus(){let q=($('#chapterSearch').value||'').toLowerCase(),f=$('#chapterFilter').value,s=$('#chapterSort').value;let arr=all().filter(c=>!c.custom&&[c.name,c.subject,c.board,c.part].join(' ').toLowerCase().includes(q));arr=arr.filter(c=>f==='all'||(f==='not'&&pct(c)===0)||(f==='progress'&&pct(c)>0&&pct(c)<100)||(f==='done'&&chkList(c).length>0&&pct(c)===100)||(f==='mind'&&!hasAct(c,'Mind Map'))||(f==='notes'&&!hasAct(c,'Notes'))||(f==='revision'&&!hasAct(c,'Revision'))||(f==='question'&&!hasAct(c,'Question Practice'))||(f==='formula'&&!hasAct(c,'Formula Sheet'))||(f==='exercise'&&!hasAct(c,'Exercise')));if(s==='az')arr.sort((a,b)=>a.name.localeCompare(b.name));if(s==='progress')arr.sort((a,b)=>pct(b)-pct(a));let groups=[...new Set(arr.map(c=>c.part))];$('#syllabusList').innerHTML=groups.map(g=>`<div class="card"><h2>${esc(g)} <span class="muted">· ${arr.filter(c=>c.part===g).length} chapters</span></h2>${arr.filter(c=>c.part===g).map(chapterHTML).join('')}</div>`).join('')||'<div class="empty">No chapters match your search.</div>';bindChapterList($('#syllabusList'))}
+function renderExtras(){$('#extraCount').textContent=`(${all().filter(c=>c.custom).length})`;let arr=all().filter(c=>c.custom);$('#extraList').innerHTML=arr.length?arr.map(chapterHTML).join(''):'<div class="empty">Your extra chapter collection is empty. Add a chapter to get started.</div>';bindChapterList($('#extraList'))}
+$('#extraForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),c=makeChapter(f.get('name').trim(),f.get('subject').trim(),f.get('board'),f.get('board'),makeUid(),true);c.priority=f.get('priority');c.target=f.get('target');c.description=f.get('description');state.chapters.push(c);save();e.target.reset();renderExtras();renderDashboard();toast('New chapter added.')};
+
+
+
+
+
+
+function renderAnalytics(){let chapters=all(),pre=chapters.filter(c=>!c.custom),extra=chapters.filter(c=>c.custom);$('#analyticsStats').innerHTML=[stat('Predefined chapters',61),stat('Extra chapters',extra.length),stat('In progress',chapters.filter(c=>pct(c)>0&&pct(c)<100).length),stat('Not started',chapters.filter(c=>pct(c)===0).length)].join('');let groups=[...new Set(pre.map(c=>c.part))];$('#analyticsSubjects').innerHTML=groups.map(g=>{let a=pre.filter(c=>c.part===g),v=Math.round(a.reduce((s,c)=>s+pct(c),0)/a.length);return `<div class="subject-row"><header><span>${esc(g)}</span><b>${v}%</b></header><div class="progress"><span style="width:${v}%"></span></div></div>`}).join('')+`<div class="subject-row"><header><span>Extra chapters</span><b>${extra.length?Math.round(extra.reduce((s,c)=>s+pct(c),0)/extra.length):0}%</b></header><div class="progress"><span style="width:${extra.length?extra.reduce((s,c)=>s+pct(c),0)/extra.length:0}%"></span></div></div>`;
+$('#activityAnalytics').innerHTML=ACTS.map(a=>{let n=chapters.filter(c=>hasAct(c,a)).length;return `<div class="subject-row"><header><span>${a}</span><b>${n}/${chapters.length}</b></header><div class="progress"><span style="width:${n/(chapters.length||1)*100}%"></span></div></div>`}).join('')}
+function renderPrefs(){renderThemePicker()}
+$('#exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='uzairs-legacy-backup.json';a.click();URL.revokeObjectURL(url);toast('Backup downloaded.')};
+$('#importFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let x=JSON.parse(await file.text());if(x.version!==1||!Array.isArray(x.chapters))throw Error('Invalid backup format');if(!confirm('Replace all current tracker data with this backup?'))return;let merged={...x,chapters:[...original.map(o=>normalizeChapter((x.chapters||[]).find(c=>c.id===o.id),o)),...(x.chapters||[]).filter(c=>c.custom).map(c=>normalizeChapter(c,c))]};state=merged;save();location.reload()}catch(err){toast('Backup could not be imported: invalid file.')}finally{e.target.value=''}};
+$('#resetBtn').onclick=()=>{if(confirm('Reset ALL saved tracker data? This cannot be undone. Export a backup first if needed.')){localStorage.removeItem(KEY);location.reload()}};
+const themeGroups=[
+ {type:'Light',items:[['porcelain','Porcelain','#f5f7fb','#ffffff','#536dfe'],['ivory','Ivory','#f7f3e9','#fffdf7','#9b6b36'],['pearl','Pearl','#f1f2f5','#ffffff','#667085'],['sage','Sage','#edf4ef','#fbfefb','#477b5c'],['mist','Mist','#eff5f8','#fbfdff','#397d9b'],['lavender','Lavender','#f3f0fa','#fdfbff','#8064bd'],['blush','Blush','#faf1f1','#fffafa','#b45d79'],['sky','Sky','#eef5fc','#fbfdff','#3978c6'],['sand','Sand','#f5f0e8','#fffdf9','#a46d43'],['frost','Frost','#f0f4f7','#ffffff','#587b91'],['sunrise','Soft Sunrise','#fff4e8','#ffffff','#e47735'],['botanical','Botanical Garden','#edf6e9','#ffffff','#4d8955'],['coastal-day','Coastal Daylight','#eaf7fb','#ffffff','#2389a5'],['alpine-day','Alpine Daylight','#f0f6fa','#ffffff','#5687b0'],['sakura','Sakura Bloom','#fff1f4','#ffffff','#c66a91'],['mediterranean','Mediterranean','#f5f4e9','#ffffff','#648b73'],['cloud','Cloudscape','#f2f5fb','#ffffff','#718bc2'],['autumn-day','Autumn Glow','#fbf1e5','#ffffff','#b66c39'],['meadow','Spring Meadow','#f0f7e9','#ffffff','#7c9b45'],['architecture','Modern Architecture','#f3f1ed','#ffffff','#77736d']]},
+ {type:'Dark',items:[['midnight','Midnight','#0b1020','#182238','#8b7cff'],['obsidian','Obsidian','#101114','#202329','#c0a2ff'],['forest','Forest','#0b1713','#173027','#65c58a'],['amethyst','Amethyst','#171126','#2a2042','#b18aff'],['ocean','Ocean','#071923','#103143','#39b8d4']]}
+]
+const themeOrder=themeGroups.flatMap(g=>g.items.map(x=>x[0]));
+const themeNames=Object.fromEntries(themeGroups.flatMap(g=>g.items.map(x=>[x[0],x[1]])));
+function renderThemePicker(){const host=$('#themePicker');if(!host)return;host.innerHTML=themeGroups.map(group=>`<div class="theme-group-label" style="grid-column:1/-1;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1px;margin-top:8px">${group.type.toUpperCase()} THEMES · ${group.items.length}</div>`+group.items.map(([id,name,bg,card,accent])=>`<button type="button" class="theme-choice" data-theme-choice="${id}" aria-pressed="${state.theme===id}"><span class="theme-swatch"><i style="background:${bg}"></i><i style="background:${card}"></i><i style="background:${accent}"></i></span><strong>${name}</strong><small>${group.type} theme</small></button>`).join('')).join('');host.querySelectorAll('[data-theme-choice]').forEach(btn=>btn.onclick=()=>{state.theme=btn.dataset.themeChoice;applyTheme();save();renderThemePicker()})}
+function applyTheme(){if(state.theme==='dark')state.theme='midnight';if(state.theme==='light')state.theme='porcelain';if(!themeOrder.includes(state.theme))state.theme='sunrise';document.documentElement.dataset.theme=state.theme;$('#themeBtn').textContent=`Theme: ${themeNames[state.theme]} · ${themeOrder.indexOf(state.theme)+1}/${themeOrder.length}`;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#0b1020';}
+$('#themeBtn').onclick=()=>{state.theme=themeOrder[(themeOrder.indexOf(state.theme)+1)%themeOrder.length];applyTheme();save();if($('#page-settings').classList.contains('active'))renderThemePicker()};
+applyTheme();
+$('#nav').onclick=e=>{let b=e.target.closest('[data-page]');if(b)page(b.dataset.page)};
+$$('[data-go]').forEach(b=>b.onclick=()=>page(b.dataset.go));
+$('#chapterSearch').oninput=renderSyllabus;$('#chapterFilter').onchange=renderSyllabus;$('#chapterSort').onchange=renderSyllabus;
+$('#menuBtn').onclick=()=>{$('#sidebar').classList.toggle('open');$('#overlay').classList.toggle('show')};$('#overlay').onclick=()=>{$('#sidebar').classList.remove('open');$('#overlay').classList.remove('show')};
+$('#todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('#dateText').textContent=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'});
+renderDashboard();
+setAuthMode('login');
+initCloudSync();
+</script>
+</body></html>
