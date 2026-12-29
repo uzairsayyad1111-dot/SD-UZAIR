@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#fff4e8">
-<title>UZAIR’S LEGACY — Personal Academic Workspace</title>
+<title>STUDY WALLAH — Personal Academic Workspace</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
 /* UZAIR’S LEGACY — 25 themes: 20 light + 5 dark. New visitors start in a light theme. */
@@ -101,9 +101,9 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-vis
 <body>
 <div class="app">
 <aside class="sidebar" id="sidebar">
-  <div class="brand">UZAIR’S <span style="color:var(--accent)">LEGACY</span></div>
+  <div class="brand" id="brandName">STUDY <span style="color:var(--accent)">WALLAH</span></div>
   <div class="tag">A PERSONAL ACADEMIC WORKSPACE</div>
-  <div class="profile"><strong>Uzair Mustafa Sayyd</strong><small>Personal Study Workspace</small></div>
+  <div class="profile"><strong id="profileDisplay">UZAIR’S LEGACY</strong><small>Personal Study Workspace</small></div>
   <div class="nav-label">WORKSPACE</div>
   <nav class="nav" id="nav">
     <button class="active" data-page="dashboard">◈ Dashboard</button>
@@ -161,10 +161,11 @@ button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-vis
 </section>
 
 <section class="section" id="page-settings">
- <div class="card"><h2>Personal settings</h2><div class="form-grid"><div class="field"><label>Website name</label><input value="UZAIR’S LEGACY" disabled></div><div class="field"><label>Profile name</label><input value="Uzair Mustafa Sayyd" disabled></div></div><div class="theme-settings"><div class="theme-settings-head"><div><h3>Appearance & themes</h3><p class="muted">Choose from 20 light themes and 5 dark themes. New visitors see a light theme first.</p></div><span class="pill" id="themeCount">25 themes</span></div><div id="themePicker" class="theme-picker"></div></div><div class="inline-actions" style="margin-top:18px"><button class="btn" id="exportBtn">↓ Export backup</button><label class="btn" for="importFile">↑ Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden><button class="btn danger" id="resetBtn">Reset all data</button></div><p class="footer-note">Your information is stored in this browser on this device. It does not automatically synchronize between devices. Export backups regularly.</p></div>
+ <div class="card"><h2>Personal settings</h2><div class="form-grid"><div class="field"><label for="websiteNameInput">Website name</label><input id="websiteNameInput" type="text" maxlength="40" placeholder="Enter website name"></div><div class="field"><label for="profileNameInput">Profile name</label><input id="profileNameInput" type="text" maxlength="40" placeholder="Enter profile name"></div></div><div class="theme-settings"><div class="theme-settings-head"><div><h3>Appearance & themes</h3><p class="muted">Choose from 20 light themes and 5 dark themes. New visitors see a light theme first.</p></div><span class="pill" id="themeCount">25 themes</span></div><div id="themePicker" class="theme-picker"></div></div><div class="inline-actions" style="margin-top:18px"><button class="btn" id="exportBtn">↓ Export backup</button><label class="btn" for="importFile">↑ Import backup</label><input type="file" id="importFile" accept="application/json,.json" hidden><button class="btn danger" id="resetBtn">Reset all data</button></div><p class="footer-note">Shared tracker: changes are saved to the cloud and visible to everyone using this link. Export backups regularly.</p></div>
 </section>
 </main></div>
 <div class="chapter-detail-overlay" id="chapterDetail"><div class="chapter-detail-inner"></div></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -211,8 +212,62 @@ function normalizeChapter(saved, base){
  delete c.revisions; delete c.hardAttempted; delete c.hardSolved; delete c.hardRetry;
  return c;
 }
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.version===1){const saved=x.chapters||[];return {...x,chapters:[...original.map(o=>normalizeChapter(saved.find(c=>c.id===o.id),o)),...saved.filter(c=>c.custom).map(c=>normalizeChapter(c,c))]};}}catch(e){}return {version:1,chapters:original,tasks:[],tests:[],sessions:[],theme:'sunrise',prefs:{defaultTimer:25,dailyGoal:120},activity:[]};}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){toast('Could not save: browser storage may be full.');}}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.version===1){const saved=x.chapters||[];return {...x,websiteName:x.websiteName||'STUDY WALLAH',profileName:x.profileName||"UZAIR'S LEGACY",chapters:[...original.map(o=>normalizeChapter(saved.find(c=>c.id===o.id),o)),...saved.filter(c=>c.custom).map(c=>normalizeChapter(c,c))]};}}catch(e){}return {version:1,websiteName:'STUDY WALLAH',profileName:"UZAIR'S LEGACY",chapters:original,tasks:[],tests:[],sessions:[],theme:'sunrise',prefs:{defaultTimer:25,dailyGoal:120},activity:[]};}
+let cloudClient=null, cloudReady=false, cloudTimer=null, applyingRemote=false;
+const SUPABASE_URL='https://qdqdgkgfisgtlngmbvgv.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_xG8Yopv1Ks5EJzYOaQfdtg_Eo8iog71';
+const SHARED_ROW_ID='00000000-0000-4000-8000-000000000001';
+function scheduleCloudSave(){
+ if(!cloudReady||applyingRemote)return;
+ clearTimeout(cloudTimer);
+ cloudTimer=setTimeout(async()=>{
+  try{
+   const snapshot=JSON.parse(JSON.stringify(state));
+   const {error}=await cloudClient.from('study_tracker_data').upsert({
+    user_id:SHARED_ROW_ID,tracker_data:snapshot,updated_at:new Date().toISOString()
+   },{onConflict:'user_id'});
+   if(error)throw error;
+  }catch(err){console.error('Shared cloud save failed:',err);toast('Cloud sync failed. Check Supabase settings.');}
+ },700);
+}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(state));}
+ catch(e){toast('Could not save: browser storage may be full.');}
+ scheduleCloudSave();
+}
+function applySharedSnapshot(saved){
+ if(!saved||saved.version!==1)return;
+ applyingRemote=true;
+ state={...saved,chapters:[...original.map(o=>normalizeChapter((saved.chapters||[]).find(c=>c.id===o.id),o)),...(saved.chapters||[]).filter(c=>c.custom).map(c=>normalizeChapter(c,c))]};
+ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}
+ applyTheme();applyBranding();renderDashboard();
+ if($('#page-settings').classList.contains('active'))renderPrefs();
+ applyingRemote=false;
+}
+async function connectSharedTracker(){
+ try{
+  if(!window.supabase||!SUPABASE_PUBLISHABLE_KEY){throw new Error('Supabase library/key missing');}
+  cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+  const {data,error}=await cloudClient.from('study_tracker_data').select('tracker_data').eq('user_id',SHARED_ROW_ID).maybeSingle();
+  if(error)throw error;
+  if(data&&data.tracker_data&&data.tracker_data.version===1){
+   applySharedSnapshot(data.tracker_data);
+  }else{
+   const snapshot=JSON.parse(JSON.stringify(state));
+   const {error:insertError}=await cloudClient.from('study_tracker_data').upsert({user_id:SHARED_ROW_ID,tracker_data:snapshot,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+   if(insertError)throw insertError;
+  }
+  cloudReady=true;
+  cloudClient.channel('study-tracker-shared')
+   .on('postgres_changes',{event:'UPDATE',schema:'public',table:'study_tracker_data',filter:'user_id=eq.'+SHARED_ROW_ID},payload=>{
+    if(payload.new&&payload.new.tracker_data)applySharedSnapshot(payload.new.tracker_data);
+   }).subscribe();
+  console.info('Shared tracker connected.');
+ }catch(err){
+  console.error('Shared tracker connection failed:',err);
+  toast('Shared sync not connected. Check Supabase policies/table.');
+ }
+}
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2500)}
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const chkList=c=>Array.isArray(c.checklist)?c.checklist:[];
@@ -403,7 +458,24 @@ $('#extraForm').onsubmit=e=>{e.preventDefault();let f=new FormData(e.target),c=m
 
 function renderAnalytics(){let chapters=all(),pre=chapters.filter(c=>!c.custom),extra=chapters.filter(c=>c.custom);$('#analyticsStats').innerHTML=[stat('Predefined chapters',61),stat('Extra chapters',extra.length),stat('In progress',chapters.filter(c=>pct(c)>0&&pct(c)<100).length),stat('Not started',chapters.filter(c=>pct(c)===0).length)].join('');let groups=[...new Set(pre.map(c=>c.part))];$('#analyticsSubjects').innerHTML=groups.map(g=>{let a=pre.filter(c=>c.part===g),v=Math.round(a.reduce((s,c)=>s+pct(c),0)/a.length);return `<div class="subject-row"><header><span>${esc(g)}</span><b>${v}%</b></header><div class="progress"><span style="width:${v}%"></span></div></div>`}).join('')+`<div class="subject-row"><header><span>Extra chapters</span><b>${extra.length?Math.round(extra.reduce((s,c)=>s+pct(c),0)/extra.length):0}%</b></header><div class="progress"><span style="width:${extra.length?extra.reduce((s,c)=>s+pct(c),0)/extra.length:0}%"></span></div></div>`;
 $('#activityAnalytics').innerHTML=ACTS.map(a=>{let n=chapters.filter(c=>hasAct(c,a)).length;return `<div class="subject-row"><header><span>${a}</span><b>${n}/${chapters.length}</b></header><div class="progress"><span style="width:${n/(chapters.length||1)*100}%"></span></div></div>`}).join('')}
-function renderPrefs(){renderThemePicker()}
+function applyBranding(){
+ const website=(state.websiteName||'STUDY WALLAH').trim()||'STUDY WALLAH';
+ const profile=(state.profileName||"UZAIR'S LEGACY").trim()||"UZAIR'S LEGACY";
+ document.title=website+' — Personal Academic Workspace';
+ const brand=$('#brandName'); if(brand){const words=website.split(/\s+/);const last=words.pop()||website;brand.innerHTML=esc(words.join(' '))+(words.length?' ':'')+`<span style="color:var(--accent)">${esc(last)}</span>`;}
+ const display=$('#profileDisplay');if(display)display.textContent=profile;
+ const welcome=$('#pageTitle');if(welcome&&$('#page-dashboard').classList.contains('active'))welcome.textContent='Welcome back, '+profile+'!';
+}
+function renderPrefs(){
+ $('#websiteNameInput').value=state.websiteName||'STUDY WALLAH';
+ $('#profileNameInput').value=state.profileName||"UZAIR'S LEGACY";
+ renderThemePicker();
+}
+function bindBrandInputs(){
+ $('#websiteNameInput').onchange=e=>{state.websiteName=e.target.value.trim()||'STUDY WALLAH';e.target.value=state.websiteName;applyBranding();save();toast('Website name saved.')};
+ $('#profileNameInput').onchange=e=>{state.profileName=e.target.value.trim()||"UZAIR'S LEGACY";e.target.value=state.profileName;applyBranding();save();toast('Profile name saved.')};
+}
+
 $('#exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='uzairs-legacy-backup.json';a.click();URL.revokeObjectURL(url);toast('Backup downloaded.')};
 $('#importFile').onchange=async e=>{let file=e.target.files[0];if(!file)return;try{let x=JSON.parse(await file.text());if(x.version!==1||!Array.isArray(x.chapters))throw Error('Invalid backup format');if(!confirm('Replace all current tracker data with this backup?'))return;let merged={...x,chapters:[...original.map(o=>normalizeChapter((x.chapters||[]).find(c=>c.id===o.id),o)),...(x.chapters||[]).filter(c=>c.custom).map(c=>normalizeChapter(c,c))]};state=merged;save();location.reload()}catch(err){toast('Backup could not be imported: invalid file.')}finally{e.target.value=''}};
 $('#resetBtn').onclick=()=>{if(confirm('Reset ALL saved tracker data? This cannot be undone. Export a backup first if needed.')){localStorage.removeItem(KEY);location.reload()}};
@@ -416,12 +488,13 @@ const themeNames=Object.fromEntries(themeGroups.flatMap(g=>g.items.map(x=>[x[0],
 function renderThemePicker(){const host=$('#themePicker');if(!host)return;host.innerHTML=themeGroups.map(group=>`<div class="theme-group-label" style="grid-column:1/-1;color:var(--muted);font-size:11px;font-weight:700;letter-spacing:1px;margin-top:8px">${group.type.toUpperCase()} THEMES · ${group.items.length}</div>`+group.items.map(([id,name,bg,card,accent])=>`<button type="button" class="theme-choice" data-theme-choice="${id}" aria-pressed="${state.theme===id}"><span class="theme-swatch"><i style="background:${bg}"></i><i style="background:${card}"></i><i style="background:${accent}"></i></span><strong>${name}</strong><small>${group.type} theme</small></button>`).join('')).join('');host.querySelectorAll('[data-theme-choice]').forEach(btn=>btn.onclick=()=>{state.theme=btn.dataset.themeChoice;applyTheme();save();renderThemePicker()})}
 function applyTheme(){if(state.theme==='dark')state.theme='midnight';if(state.theme==='light')state.theme='porcelain';if(!themeOrder.includes(state.theme))state.theme='sunrise';document.documentElement.dataset.theme=state.theme;$('#themeBtn').textContent=`Theme: ${themeNames[state.theme]} · ${themeOrder.indexOf(state.theme)+1}/${themeOrder.length}`;const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#0b1020';}
 $('#themeBtn').onclick=()=>{state.theme=themeOrder[(themeOrder.indexOf(state.theme)+1)%themeOrder.length];applyTheme();save();if($('#page-settings').classList.contains('active'))renderThemePicker()};
-applyTheme();
+applyTheme();applyBranding();bindBrandInputs();
 $('#nav').onclick=e=>{let b=e.target.closest('[data-page]');if(b)page(b.dataset.page)};
 $$('[data-go]').forEach(b=>b.onclick=()=>page(b.dataset.go));
 $('#chapterSearch').oninput=renderSyllabus;$('#chapterFilter').onchange=renderSyllabus;$('#chapterSort').onchange=renderSyllabus;
 $('#menuBtn').onclick=()=>{$('#sidebar').classList.toggle('open');$('#overlay').classList.toggle('show')};$('#overlay').onclick=()=>{$('#sidebar').classList.remove('open');$('#overlay').classList.remove('show')};
 $('#todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('#dateText').textContent=new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'});
 renderDashboard();
+connectSharedTracker();
 </script>
 </body></html>
